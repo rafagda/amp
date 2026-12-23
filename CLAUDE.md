@@ -68,8 +68,8 @@ alt = "Alt text descriptivo"
 ```
 
 ### Layouts clave
-- `_default/baseof.html` — base: partial seo, favicon, resource hints, fuentes async, Swiper CSS/JS solo en home, Tailwind via PostCSS (minify+fingerprint+SRI en producción), JS diferido, banner de cookies.
-- `partials/seo.html` — meta tags, Open Graph/Twitter, JSON-LD (Organization, LocalBusiness, Person, WebSite, WebPage, Article, BreadcrumbList). La imagen social se resuelve desde el thumbnail de assets con `resources.Get` + `.Resize` (la ruta cruda no existe en `dist/`).
+- `_default/baseof.html` — base: partial seo, favicon, resource hints, preload de fuentes autoalojadas, Swiper CSS/JS solo en home, Tailwind via PostCSS (minify+fingerprint+SRI en producción), JS diferido, banner de cookies.
+- `partials/seo.html` — meta tags, Open Graph/Twitter, JSON-LD (Organization, Psychologist, Person, WebSite, WebPage, Article, BreadcrumbList). La imagen social se resuelve desde el thumbnail de assets con `resources.Get` + `.Resize` (la ruta cruda no existe en `dist/`).
 - `partials/cookie-consent.html` — banner RGPD. Consentimiento en localStorage como `accepted|<timestamp>` (caduca a los 12 meses). El enlace `#cookie-settings` del footer reabre el banner.
 - `partials/googletagmanager-global.html` — Google Consent Mode v2 denegado por defecto; GTM+GA4 solo tras aceptación.
 - `partials/contact-form.html` — Formspree, checkbox RGPD obligatorio, honeypot. Lleva `novalidate`: la validación es 100% JS (main.js) para mostrar mensajes estilizados; la nativa del navegador la bloquearía.
@@ -79,13 +79,14 @@ alt = "Alt text descriptivo"
 ### Imágenes
 - `assets/images/` — todo lo procesable por Hugo (WebP q85, resize). En frontmatter usar `images/...` sin barra inicial.
 - `static/images/` — solo 3 archivos sin procesar: `amp.svg` (logo), `og-image.jpg` (OG por defecto 1200x630), `sobre-mi.png` (structured data).
+- `static/fonts/` — Inter y DM Sans en WOFF2 (subconjuntos `latin` y `latin-ext`), autoalojadas. `@font-face` con `font-display: swap` en `assets/css/main.css`.
 - Hero (home): 3 slides generados por bucle en `partials/home.html` con srcset 640/1280/1920, width/height (sin CLS), primera imagen eager+fetchpriority y preload con `imagesrcset` en baseof. Autoplay con paginación clicable; sin flechas ni botón de pausa.
 - Las tarjetas (posts, relacionados, etc.) procesan el thumbnail con `resources.Get` + Resize/Fill; nunca usar la ruta cruda del frontmatter en `src` (no existe en `dist/`).
 - Terapias/Áreas: `Resize "x400 webp q85"` (altura uniforme 400px sin recorte vertical).
 - Carrusel móvil: `object-position: 30% top` (segunda columna de la imagen), `center top` en desktop.
 
 ### CSS/JS
-- Tailwind CSS v3 (`tailwind.config.js`, `postcss.config.js`). Fuentes: DM Sans (display) + Inter (body).
+- Tailwind CSS v3 (`tailwind.config.js`, `postcss.config.js`). Fuentes autoalojadas: DM Sans (display) + Inter (body).
 - El `content` de Tailwind incluye `assets/js/` — las clases añadidas dinámicamente desde JS (ej. `border-error`) no se generan si no se escanea esa ruta.
 - Color `error` (#a85048, rojo teja desaturado acorde a la paleta terracota) para mensajes/bordes de validación; no usar `red-500`.
 - Botones CTA: clases `cta-enhanced btn-depth` (translateY+sombra en hover; borde interno sutil).
@@ -93,12 +94,12 @@ alt = "Alt text descriptivo"
 
 ### Seguridad / Hosting (`static/.htaccess`)
 - Redirect non-www→www y HTTPS forzado; ErrorDocument 404.
-- Cabeceras: HSTS, CSP (con `frame-ancestors 'self'`; `unsafe-inline` aún necesario por los scripts inline), X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
+- Cabeceras: HSTS, CSP (con `frame-ancestors 'self'`; `unsafe-inline` aún necesario por los scripts inline y atributos `style`; `font-src`/`style-src` ya no incluyen Google Fonts; `connect-src` permite los endpoints de GA4/Ads), X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
 - Gzip; cache immutable 1 año para assets con fingerprint; 1 día para og-image.jpg/amp.svg/sobre-mi.png (sin hash); HTML sin cache.
 
 ## Lecciones aprendidas (structured data y Google)
 
-- No usar `@type` como array: `@type: "LocalBusiness"` + `additionalType` para tipos secundarios.
+- No usar `@type` como array: el negocio se declara como `@type: "Psychologist"`.
 - `sameAs` en templates Hugo: generar el array JSON con control de comas, no con `{{ range }}url,{{ end }}`.
 - Tipos que heredan de LocalBusiness (ProfessionalService, etc.) exigen telephone/address/priceRange/image; si no se necesitan, usar string simple (ej. `memberOf`).
 - No inventar `aggregateRating` ni añadir `SearchAction` sin buscador real: riesgo de acción manual de Google (se eliminaron en 2026).
