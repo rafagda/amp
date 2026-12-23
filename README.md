@@ -63,6 +63,7 @@ amp/
 │   └── categories/           # Templates de categorías
 ├── static/
 │   ├── images/               # Imágenes estáticas
+│   ├── fonts/                # Inter y DM Sans autoalojadas (WOFF2)
 │   └── .htaccess             # Configuración Apache
 ├── config.toml               # Configuración Hugo
 ├── tailwind.config.js        # Configuración Tailwind
@@ -76,7 +77,7 @@ amp/
 
 - ✅ **114 páginas generadas** (42 principales + 72 taxonomías)
 - ✅ **Meta tags completos** en todas las páginas
-- ✅ **Structured Data (JSON-LD):** Organization, LocalBusiness, Person, Article, BreadcrumbList
+- ✅ **Structured Data (JSON-LD):** Organization, MedicalBusiness, Person, Article, BreadcrumbList
 - ✅ **Sitemap.xml** generado automáticamente
 - ✅ **robots.txt** optimizado
 - ✅ **Canonical URLs** en todas las páginas
