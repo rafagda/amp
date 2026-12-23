@@ -9,8 +9,8 @@ categories = ["Bienestar", "Desarrollo Personal"]
 share = true
 draft = false
 [thumbnail]
-image = "images/desk.jpg"
-alt = "Consulta de psicología para la primera sesión de terapia en Madrid"
+image = "images/como-se-si-necesito-ir-a-terapia.jpg"
+alt = "Pausa tranquila junto a una ventana luminosa, símbolo de un espacio seguro para empezar terapia psicológica"
 +++
 
 Muchas personas pasan meses haciéndose la misma pregunta: «¿De verdad necesito ir al psicólogo o debería poder con esto yo sola?». Existe la idea muy extendida de que a terapia solo se acude cuando ya no puedes más, pero no hace falta tocar fondo para pedir ayuda. A veces basta con notar que algo te pesa más de la cuenta.
