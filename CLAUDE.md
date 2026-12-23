@@ -69,7 +69,7 @@ alt = "Alt text descriptivo"
 
 ### Layouts clave
 - `_default/baseof.html` — base: partial seo, favicon, resource hints, preload de fuentes autoalojadas, Swiper CSS/JS solo en home, Tailwind via PostCSS (minify+fingerprint+SRI en producción), JS diferido, banner de cookies.
-- `partials/seo.html` — meta tags, Open Graph/Twitter, JSON-LD (Organization, Psychologist, Person, WebSite, WebPage, Article, BreadcrumbList). La imagen social se resuelve desde el thumbnail de assets con `resources.Get` + `.Resize` (la ruta cruda no existe en `dist/`).
+- `partials/seo.html` — meta tags, Open Graph/Twitter, JSON-LD (Organization, MedicalBusiness, Person, WebSite, WebPage, Article, BreadcrumbList). La imagen social se resuelve desde el thumbnail de assets con `resources.Get` + `.Resize` (la ruta cruda no existe en `dist/`).
 - `partials/cookie-consent.html` — banner RGPD. Consentimiento en localStorage como `accepted|<timestamp>` (caduca a los 12 meses). El enlace `#cookie-settings` del footer reabre el banner.
 - `partials/googletagmanager-global.html` — Google Consent Mode v2 denegado por defecto; GTM+GA4 solo tras aceptación.
 - `partials/contact-form.html` — Formspree, checkbox RGPD obligatorio, honeypot. Lleva `novalidate`: la validación es 100% JS (main.js) para mostrar mensajes estilizados; la nativa del navegador la bloquearía.
@@ -99,7 +99,7 @@ alt = "Alt text descriptivo"
 
 ## Lecciones aprendidas (structured data y Google)
 
-- No usar `@type` como array: el negocio se declara como `@type: "Psychologist"`.
+- No usar `@type` como array: el negocio se declara como `@type: "MedicalBusiness"` (subtipo válido de LocalBusiness; Schema.org no define `Psychologist`).
 - `sameAs` en templates Hugo: generar el array JSON con control de comas, no con `{{ range }}url,{{ end }}`.
 - Tipos que heredan de LocalBusiness (ProfessionalService, etc.) exigen telephone/address/priceRange/image; si no se necesitan, usar string simple (ej. `memberOf`).
 - No inventar `aggregateRating` ni añadir `SearchAction` sin buscador real: riesgo de acción manual de Google (se eliminaron en 2026).
