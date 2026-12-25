@@ -47,6 +47,9 @@
         if (value === 'accepted' && window.ampLoadGoogleTags) {
             window.ampLoadGoogleTags();
         }
+        if (value === 'rejected' && window.ampRevokeGoogleConsent) {
+            window.ampRevokeGoogleConsent();
+        }
     }
 
     document.getElementById('cookie-accept').addEventListener('click', function() { choose('accepted'); });

@@ -90,7 +90,7 @@
                         {{ $image := resources.Get .Params.thumbnail.image }}
                         {{ if $image }}
                             {{ $optimized := $image.Fill "600x300 webp q85" }}
-                            <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full h-full object-cover" loading="lazy">
+                            <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                         {{ else }}
                             <img src="{{ .Params.thumbnail.image }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full h-full object-cover" loading="lazy">
                         {{ end }}

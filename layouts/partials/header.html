@@ -65,7 +65,7 @@
             </a>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="md:hidden p-2 text-slate-700 hover:text-slate-900" aria-label="Abrir menú">
+            <button id="mobile-menu-button" type="button" class="md:hidden p-2 text-slate-700 hover:text-slate-900" aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
@@ -75,12 +75,12 @@
 </header>
 
 <!-- Mobile Menu -->
-<div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm md:hidden transform translate-x-full transition-transform duration-300">
+<div id="mobile-menu" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm md:hidden transform translate-x-full transition-transform duration-300" aria-hidden="true">
     <div class="absolute right-0 top-0 bottom-0 w-80 bg-white shadow-2xl overflow-y-auto">
         <div class="p-6">
             <div class="flex items-center justify-between mb-8">
                 <div class="font-display font-bold text-slate-800 text-lg">Menú</div>
-                <button id="mobile-menu-close" class="p-2 text-slate-700 hover:text-slate-900" aria-label="Cerrar menú">
+                <button id="mobile-menu-close" type="button" class="p-2 text-slate-700 hover:text-slate-900" aria-label="Cerrar menú">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>

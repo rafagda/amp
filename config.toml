@@ -1,5 +1,5 @@
 baseURL = "https://www.ampsicologiamadrid.com/"
-languageCode = "es-ES"
+locale = "es-ES"
 defaultContentLanguage = "es"
 title = "Psicóloga Madrid Centro"
 publishDir = "dist"
@@ -56,12 +56,8 @@ target = "assets/vendor/swiper"
     address = """Calle Hilarión Eslava, 27bis, piso 1º, puerta 4
     28015 Madrid (Madrid)"""
 
-    showSubheader = true
-    showTerapias = true
     showBlog = true
 
-    footerEnableContact = true
-    footerEnableFollowme = true
     footerEnableDoctoralia = true
 
 [params.schedule]
@@ -77,21 +73,17 @@ target = "assets/vendor/swiper"
     title = "Psicóloga Especialista en"
     location = "Madrid Centro"
     credentials = "Psicóloga Sanitaria Colegiada"
-    experienceYears = "15"
     experienceText = "Más de 15 años de experiencia ayudando a personas como tú"
     experienceBadge = "+15 años"
-    patientsCount = "500"
     patientsBadge = "+500 pacientes"
 
 # CTAs y Botones
 [params.cta]
     primary = "Solicita tu Cita"
     secondary = "Conoce Más"
-    contact = "Contacta Conmigo"
     call = "Llámame"
     callNow = "Llámame ahora"
     requestConsultation = "Solicitar Consulta"
-    sendMessage = "Enviar Mensaje"
     readMore = "Leer más"
     viewAll = "Ver todos los artículos"
     viewMore = "Ver más artículos"
@@ -100,7 +92,6 @@ target = "assets/vendor/swiper"
 
 # Ofertas y Promociones
 [params.offers]
-    firstConsultation = "Primera consulta gratuita"
     firstConsultationEmoji = "🎁 Primera consulta gratuita"
 
 # Taglines Principales
@@ -125,7 +116,6 @@ target = "assets/vendor/swiper"
     blogSubtitle = "Si necesitas ayuda profesional, estoy aquí para apoyarte"
     contactTitle = "¿Necesitas ayuda profesional?"
     contactSubtitle = "No esperes más para dar el primer paso hacia tu bienestar"
-    ctaFinalTitle = "¿Listo para dar el primer paso?"
 
 # Secciones Homepage
 [params.sections.services]
@@ -171,10 +161,6 @@ target = "assets/vendor/swiper"
     emailPlaceholder = "tu@email.com"
     messagePlaceholder = "Cuéntame cómo puedo ayudarte..."
     submitButton = "Enviar Mensaje"
-    successTitle = "✅ ¡Mensaje enviado correctamente!"
-    successText = "Me pondré en contacto contigo lo antes posible."
-    privacyText = "Al enviar este formulario, aceptas nuestra política de privacidad. Tus datos serán tratados con total confidencialidad."
-    privacyLink = "política de privacidad"
 
 # Sidebar Templates
 [params.sidebar]
@@ -196,11 +182,8 @@ target = "assets/vendor/swiper"
 
 # SEO
 [params.seo]
-    siteDescription = "Gabinete de psicología clínica especializado en terapia individual, de pareja, familiar e infantil"
-    keywords = "psicóloga Madrid, psicólogo Madrid centro, terapia psicológica Madrid, psicóloga sanitaria Madrid, terapia pareja Madrid, psicólogo infantil Madrid, ansiedad Madrid, depresión tratamiento Madrid, psicología clínica Madrid, terapia online Madrid"
     author = "Alaitz Martínez Latorre"
     twitterCreator = "@am_psicologia"
-    ogImage = "/images/og-image.jpg"
     locale = "es_ES"
 
 [params.google.tagManager]
@@ -210,44 +193,35 @@ target = "assets/vendor/swiper"
 [[params.social]]
 	title = "twitter"
 	url = "https://twitter.com/am_psicologia"
-    icon = "fa-twitter-square"
-    info =true
     footer = true
     network = "twitter"
 
 [[params.social]]
 	title = "facebook"
 	url = "https://www.facebook.com/ampsicologiamadrid"
-    icon = "fa-facebook-square"
-    info =true
     footer = true
     network = "facebook"
 
 [[params.social]]
 	title = "instagram"
 	url = "https://www.instagram.com/ampsicologiamadrid"
-    icon = "fa-instagram"
-    info =true
     footer = true
     network = "instagram"
 
 [[params.social]]
 	title = "linkedin"
 	url = "https://es.linkedin.com/in/alaitz-mart%C3%ADnez-latorre-a8b8788a"
-    icon = "fa-linkedin-square"
-    info =true
     footer = true
     network = "linkedin"
 
 [[params.social]]
 	title = "email"
 	url = "mailto:contacto@ampsicologiamadrid.com"
-    icon = "fa-envelope"
     footer = false
     network = "email"
 
 [[menu.main]]
-    name = "sobre mi"
+    name = "sobre mí"
     url = "/sobre-mi/"
     weight = 1
 
@@ -341,7 +315,7 @@ target = "assets/vendor/swiper"
 
 [[menu.main]]
     parent = "áreas intervención"
-    name = "alimentacion"
+    name = "alimentación"
     url = "/areas-intervencion/alimentacion/"
     weight = 8
 

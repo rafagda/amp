@@ -37,8 +37,23 @@
     gtag('config', '{{ .Site.Params.google.tagManager.globalTag }}');
   };
 
-  // El valor se guarda como "accepted|<timestamp>"; la caducidad la gestiona cookie-consent.html
-  if ((localStorage.getItem('amp-cookie-consent') || '').indexOf('accepted') === 0) {
-    window.ampLoadGoogleTags();
-  }
+  window.ampRevokeGoogleConsent = function() {
+    gtag('consent', 'update', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+  };
+
+  // El valor se guarda como "accepted|<timestamp>". Caducidad: 12 meses (igual que cookie-consent.html).
+  (function() {
+    var raw = localStorage.getItem('amp-cookie-consent') || '';
+    var parts = raw.split('|');
+    var ts = parseInt(parts[1], 10);
+    var MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
+    if (parts[0] === 'accepted' && ts && Date.now() - ts <= MAX_AGE_MS) {
+      window.ampLoadGoogleTags();
+    }
+  })();
 </script>

@@ -111,7 +111,7 @@
                     {{ $adultos := resources.Get "images/adultos.jpg" }}
                     {{ if $adultos }}
                         {{ $optimized := $adultos.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia Individual" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia Individual" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ .Site.BaseURL }}images/adultos.jpg" alt="Terapia Individual" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
@@ -138,7 +138,7 @@
                     {{ $pareja := resources.Get "images/pareja.jpg" }}
                     {{ if $pareja }}
                         {{ $optimized := $pareja.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia de Pareja" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia de Pareja" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ .Site.BaseURL }}images/pareja.jpg" alt="Terapia de Pareja" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
@@ -165,7 +165,7 @@
                     {{ $infantil := resources.Get "images/infantil.jpg" }}
                     {{ if $infantil }}
                         {{ $optimized := $infantil.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia Infantil" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia Infantil" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ .Site.BaseURL }}images/infantil.jpg" alt="Terapia Infantil" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
@@ -192,7 +192,7 @@
                     {{ $familia := resources.Get "images/familia.jpg" }}
                     {{ if $familia }}
                         {{ $optimized := $familia.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia Familiar" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="Terapia Familiar" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ .Site.BaseURL }}images/familia.jpg" alt="Terapia Familiar" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
@@ -219,7 +219,7 @@
                     {{ $coaching := resources.Get "images/coaching.jpg" }}
                     {{ if $coaching }}
                         {{ $optimized := $coaching.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="Coaching" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="Coaching" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ .Site.BaseURL }}images/coaching.jpg" alt="Coaching" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
@@ -246,7 +246,7 @@
                     {{ $informes := resources.Get "images/informes.jpg" }}
                     {{ if $informes }}
                         {{ $optimized := $informes.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="Informes Psicológicos" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="Informes Psicológicos" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ .Site.BaseURL }}images/informes.jpg" alt="Informes Psicológicos" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
@@ -287,7 +287,7 @@
                 {{ $sobremi := resources.Get "images/sobre-mi.jpg" }}
                 {{ if $sobremi }}
                     {{ $optimized := $sobremi.Resize "800x webp q85" }}
-                    <img src="{{ $optimized.RelPermalink }}" alt="Alaitz Martínez Latorre" class="rounded-2xl shadow-depth-xl w-full object-cover" style="max-height: 500px;" loading="lazy">
+                    <img src="{{ $optimized.RelPermalink }}" alt="Alaitz Martínez Latorre" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="rounded-2xl shadow-depth-xl w-full object-cover" style="max-height: 500px;" loading="lazy">
                 {{ else }}
                     <img src="{{ .Site.BaseURL }}images/sobre-mi.jpg" alt="Alaitz Martínez Latorre" class="rounded-2xl shadow-depth-xl w-full object-cover" style="max-height: 500px;" loading="lazy">
                 {{ end }}
@@ -368,7 +368,7 @@
                     {{ $image := resources.Get .Params.thumbnail.image }}
                     {{ if $image }}
                         {{ $optimized := $image.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     {{ else }}
                         <img src="{{ $.Site.BaseURL }}{{ .Params.thumbnail.image }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full h-full object-cover" loading="lazy">
                     {{ end }}
