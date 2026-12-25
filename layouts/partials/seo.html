@@ -53,169 +53,134 @@
 <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta name="twitter:image" content="{{ $ogImage }}" />
 
+{{- $pageDesc := .Site.Params.description }}
+{{- if .Description }}{{ $pageDesc = .Description }}
+{{- else if .Params.description }}{{ $pageDesc = .Params.description }}
+{{- end }}
+{{- $articleDesc := $pageDesc }}
+{{- if and $isPost (not .Description) (not .Params.description) }}{{ $articleDesc = .Summary | plainify }}{{ end }}
+{{- $sameAs := slice }}
+{{- range .Site.Params.social }}{{ if .footer }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
+{{- $personImage := "" }}
+{{- with resources.Get "images/sobre-mi.png" }}
+  {{- $personImage = (.Resize "600x webp q85").Permalink }}
+{{- end }}
+{{- $address := dict
+  "@type" "PostalAddress"
+  "streetAddress" "Calle Hilarión Eslava, 27bis, piso 1º, puerta 4"
+  "addressLocality" "Madrid"
+  "addressRegion" "Madrid"
+  "postalCode" "28015"
+  "addressCountry" "ES"
+}}
+{{- $graph := slice
+  (dict
+    "@type" "Organization"
+    "@id" (printf "%s#organization" .Site.BaseURL)
+    "name" "AM Psicología Madrid"
+    "url" .Site.BaseURL
+    "logo" (dict "@type" "ImageObject" "url" (printf "%simages/amp.svg" .Site.BaseURL) "width" 250 "height" 60)
+    "sameAs" $sameAs
+    "address" $address
+    "contactPoint" (dict
+      "@type" "ContactPoint"
+      "telephone" (printf "+34-%s" (replace .Site.Params.phone " " "-"))
+      "contactType" "customer service"
+      "areaServed" "ES"
+      "availableLanguage" (slice "es")
+    )
+  )
+  (dict
+    "@type" "MedicalBusiness"
+    "@id" (printf "%s#localbusiness" .Site.BaseURL)
+    "name" "AM Psicología Madrid"
+    "image" $personImage
+    "description" .Site.Params.description
+    "url" .Site.BaseURL
+    "telephone" (printf "+34%s" (replace .Site.Params.phone " " ""))
+    "email" .Site.Params.email
+    "address" $address
+    "geo" (dict "@type" "GeoCoordinates" "latitude" 40.4381311 "longitude" -3.7197575)
+    "openingHoursSpecification" (slice (dict
+      "@type" "OpeningHoursSpecification"
+      "dayOfWeek" (slice "Monday" "Tuesday" "Wednesday" "Thursday" "Friday")
+      "opens" "09:00"
+      "closes" "20:00"
+    ))
+    "priceRange" "€€"
+    "paymentAccepted" "Cash, Credit Card, Bizum"
+    "currenciesAccepted" "EUR"
+  )
+  (dict
+    "@type" "Person"
+    "@id" (printf "%s#person" .Site.BaseURL)
+    "name" .Site.Params.name
+    "jobTitle" "Psicóloga Sanitaria"
+    "description" "Psicóloga sanitaria colegiada con más de 15 años de experiencia en terapia individual, de pareja, familiar e infantil"
+    "url" (printf "%ssobre-mi/" .Site.BaseURL)
+    "image" $personImage
+    "sameAs" $sameAs
+    "worksFor" (dict "@id" (printf "%s#organization" .Site.BaseURL))
+    "alumniOf" "Universidad Miguel Hernández"
+    "knowsAbout" (slice "Psicología Clínica" "Terapia de Pareja" "Psicología Infantil" "Terapia Familiar" "Ansiedad" "Depresión" "Adicciones")
+    "memberOf" "Colegio Oficial de Psicólogos de Madrid"
+  )
+  (dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" .Site.BaseURL)
+    "url" .Site.BaseURL
+    "name" .Site.Title
+    "description" .Site.Params.description
+    "publisher" (dict "@id" (printf "%s#organization" .Site.BaseURL))
+    "inLanguage" "es-ES"
+  )
+}}
+{{- if .IsPage }}
+  {{- $graph = $graph | append (dict
+    "@type" "WebPage"
+    "@id" (printf "%s#webpage" .Permalink)
+    "url" .Permalink
+    "name" .Title
+    "description" $pageDesc
+    "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
+    "about" (dict "@id" (printf "%s#organization" .Site.BaseURL))
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@id" (printf "%s#person" .Site.BaseURL))
+    "inLanguage" "es-ES"
+  ) }}
+{{- end }}
+{{- if $isPost }}
+  {{- $graph = $graph | append (dict
+    "@type" "Article"
+    "@id" (printf "%s#article" .Permalink)
+    "headline" .Title
+    "description" $articleDesc
+    "image" $ogImage
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@id" (printf "%s#person" .Site.BaseURL))
+    "publisher" (dict "@id" (printf "%s#organization" .Site.BaseURL))
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "inLanguage" "es-ES"
+  ) }}
+{{- end }}
+
 <!-- JSON-LD Structured Data: Organization & MedicalBusiness -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "{{ .Site.BaseURL }}#organization",
-      "name": "AM Psicología Madrid",
-      "url": "{{ .Site.BaseURL }}",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "{{ .Site.BaseURL }}images/amp.svg",
-        "width": 250,
-        "height": 60
-      },
-      "sameAs": [{{ $first := true }}{{ range .Site.Params.social }}{{ if .footer }}{{ if not $first }},{{ end }}"{{ .url }}"{{ $first = false }}{{ end }}{{ end }}],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Calle Hilarión Eslava, 27bis, piso 1º, puerta 4",
-        "addressLocality": "Madrid",
-        "addressRegion": "Madrid",
-        "postalCode": "28015",
-        "addressCountry": "ES"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+34-{{ replace .Site.Params.phone " " "-" }}",
-        "contactType": "customer service",
-        "areaServed": "ES",
-        "availableLanguage": ["es"]
-      }
-    },
-    {
-      "@type": "MedicalBusiness",
-      "@id": "{{ .Site.BaseURL }}#localbusiness",
-      "name": "AM Psicología Madrid",
-      "image": "{{ .Site.BaseURL }}images/sobre-mi.png",
-      "description": "{{ .Site.Params.description }}",
-      "url": "{{ .Site.BaseURL }}",
-      "telephone": "+34{{ replace .Site.Params.phone " " "" }}",
-      "email": "{{ .Site.Params.email }}",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Calle Hilarión Eslava, 27bis, piso 1º, puerta 4",
-        "addressLocality": "Madrid",
-        "addressRegion": "Madrid",
-        "postalCode": "28015",
-        "addressCountry": "ES"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 40.4381311,
-        "longitude": -3.7197575
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "09:00",
-          "closes": "20:00"
-        }
-      ],
-      "priceRange": "€€",
-      "paymentAccepted": "Cash, Credit Card, Bizum",
-      "currenciesAccepted": "EUR"
-    },
-    {
-      "@type": "Person",
-      "@id": "{{ .Site.BaseURL }}#person",
-      "name": "{{ .Site.Params.name }}",
-      "jobTitle": "Psicóloga Sanitaria",
-      "description": "Psicóloga sanitaria colegiada con más de 15 años de experiencia en terapia individual, de pareja, familiar e infantil",
-      "url": "{{ .Site.BaseURL }}sobre-mi/",
-      "image": "{{ .Site.BaseURL }}images/sobre-mi.png",
-      "sameAs": [{{ $first := true }}{{ range .Site.Params.social }}{{ if .footer }}{{ if not $first }},{{ end }}"{{ .url }}"{{ $first = false }}{{ end }}{{ end }}],
-      "worksFor": {
-        "@id": "{{ .Site.BaseURL }}#organization"
-      },
-      "alumniOf": "Universidad Miguel Hernández",
-      "knowsAbout": ["Psicología Clínica", "Terapia de Pareja", "Psicología Infantil", "Terapia Familiar", "Ansiedad", "Depresión", "Adicciones"],
-      "memberOf": "Colegio Oficial de Psicólogos de Madrid"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "{{ .Site.BaseURL }}#website",
-      "url": "{{ .Site.BaseURL }}",
-      "name": "{{ .Site.Title }}",
-      "description": "{{ .Site.Params.description }}",
-      "publisher": {
-        "@id": "{{ .Site.BaseURL }}#organization"
-      },
-      "inLanguage": "es-ES"
-    }{{ if .IsPage }},
-    {
-      "@type": "WebPage",
-      "@id": "{{ .Permalink }}#webpage",
-      "url": "{{ .Permalink }}",
-      "name": "{{ .Title }}",
-      "description": "{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}",
-      "isPartOf": {
-        "@id": "{{ .Site.BaseURL }}#website"
-      },
-      "about": {
-        "@id": "{{ .Site.BaseURL }}#organization"
-      },
-      "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-      "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-      "author": {
-        "@id": "{{ .Site.BaseURL }}#person"
-      },
-      "inLanguage": "es-ES"
-    }{{ end }}{{ if $isPost }},
-    {
-      "@type": "Article",
-      "@id": "{{ .Permalink }}#article",
-      "headline": "{{ .Title }}",
-      "description": "{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Summary }}{{ end }}",
-      "image": "{{ $ogImage }}",
-      "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-      "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-      "author": {
-        "@id": "{{ .Site.BaseURL }}#person"
-      },
-      "publisher": {
-        "@id": "{{ .Site.BaseURL }}#organization"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "{{ .Permalink }}"
-      },
-      "inLanguage": "es-ES"
-    }{{ end }}
-  ]
-}
+{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}
 </script>
 
 <!-- BreadcrumbList Schema -->
-{{ if not .IsHome }}
+{{- if not .IsHome }}
+{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Inicio" "item" .Site.BaseURL) }}
+{{- $pos := 2 }}
+{{- if and .Parent (not .Parent.IsHome) }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Parent.Title "item" .Parent.Permalink) }}
+  {{- $pos = 3 }}
+{{- end }}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) }}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Inicio",
-      "item": "{{ .Site.BaseURL }}"
-    }{{ if .Parent }},
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "{{ .Parent.Title }}",
-      "item": "{{ .Parent.Permalink }}"
-    }{{ end }},
-    {
-      "@type": "ListItem",
-      "position": {{ if .Parent }}3{{ else }}2{{ end }},
-      "name": "{{ .Title }}",
-      "item": "{{ .Permalink }}"
-    }
-  ]
-}
+{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}
 </script>
-{{ end }}
+{{- end }}

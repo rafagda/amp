@@ -9,21 +9,30 @@ document.addEventListener('DOMContentLoaded', function() {
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileMenuClose = document.getElementById('mobile-menu-close');
 
+  function openMobileMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove('translate-x-full');
+    mobileMenu.classList.remove('hidden');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    if (mobileMenuButton) mobileMenuButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    if (mobileMenuClose) mobileMenuClose.focus();
+  }
+
   if (mobileMenuButton && mobileMenu) {
-    mobileMenuButton.addEventListener('click', function() {
-      mobileMenu.classList.remove('translate-x-full');
-      mobileMenu.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    });
+    mobileMenuButton.addEventListener('click', openMobileMenu);
   }
 
   function closeMobileMenu() {
     if (!mobileMenu || mobileMenu.classList.contains('hidden')) return;
     mobileMenu.classList.add('translate-x-full');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    if (mobileMenuButton) mobileMenuButton.setAttribute('aria-expanded', 'false');
     setTimeout(() => {
       mobileMenu.classList.add('hidden');
     }, 300);
     document.body.style.overflow = 'auto';
+    if (mobileMenuButton) mobileMenuButton.focus();
   }
 
   if (mobileMenuClose && mobileMenu) {
@@ -262,15 +271,56 @@ document.addEventListener('DOMContentLoaded', function() {
       // Si es válido, dejar que el formulario se envíe normalmente a Formspree
     });
 
-    // Real-time validation
+    // Real-time validation: mismas reglas que el submit (formato email/teléfono, no solo "no vacío")
     const inputs = form.querySelectorAll('input, textarea');
     inputs.forEach(input => {
       input.addEventListener('blur', function() {
-        if (this.value.trim()) {
-          this.classList.remove('border-error');
-          const errorMsg = this.parentElement.querySelector('.error-message');
-          if (errorMsg) errorMsg.classList.add('hidden');
+        const errorMsg = this.parentElement.querySelector('.error-message');
+
+        if (this.type === 'checkbox') {
+          if (this.checked) {
+            if (errorMsg) errorMsg.classList.add('hidden');
+          } else {
+            if (errorMsg) errorMsg.classList.remove('hidden');
+          }
+          return;
         }
+
+        if (!this.value.trim()) {
+          this.classList.add('border-error');
+          if (errorMsg) {
+            errorMsg.textContent = 'Este campo es obligatorio';
+            errorMsg.classList.remove('hidden');
+          }
+          return;
+        }
+
+        if (this.type === 'email') {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(this.value)) {
+            this.classList.add('border-error');
+            if (errorMsg) {
+              errorMsg.textContent = 'Por favor, introduce un email válido';
+              errorMsg.classList.remove('hidden');
+            }
+            return;
+          }
+        }
+
+        if (this.type === 'tel') {
+          const phoneRegex = /^(?:\+34|0034)?[6-9]\d{8}$/;
+          if (!phoneRegex.test(this.value.replace(/[\s\-\.]/g, ''))) {
+            this.classList.add('border-error');
+            if (errorMsg) {
+              errorMsg.textContent = 'Por favor, introduce un teléfono válido';
+              errorMsg.classList.remove('hidden');
+            }
+            return;
+          }
+        }
+
+        this.classList.remove('border-error');
+        if (errorMsg) errorMsg.classList.add('hidden');
       });
     });
   });

@@ -3,7 +3,7 @@ type = "sobre-mi"
 title = "Sobre mí"
 description = "Alaitz Martínez Latorre, psicóloga sanitaria colegiada en Madrid con más de 15 años de experiencia. Especialista en terapia individual, de pareja, familiar e infantil. Primera consulta gratuita."
 keywords = ["psicóloga Madrid", "Alaitz Martínez", "psicóloga sanitaria Madrid", "experiencia psicología", "terapia Madrid centro", "psicóloga colegiada Madrid"]
-image = "/images/sobre-mi.png"
+image = "images/sobre-mi.png"
 alt = "Alaitz Martínez Latorre - Psicóloga Sanitaria Madrid"
 draft = false
 +++
