@@ -62,7 +62,10 @@
             e.preventDefault();
             localStorage.removeItem(KEY);
             banner.classList.remove('hidden');
-            banner.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            banner.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                block: 'end'
+            });
         });
     }
 

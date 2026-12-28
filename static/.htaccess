@@ -59,7 +59,7 @@ ErrorDocument 404 /404.html
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
     # Archivos sin fingerprint en el nombre: cache corto para poder reemplazarlos
-    <FilesMatch "^(og-image\.jpg|amp\.svg|sobre-mi\.png)$">
+    <FilesMatch "^(og-image\.jpg|amp\.svg)$">
         Header set Cache-Control "public, max-age=86400"
     </FilesMatch>
     <FilesMatch "\.(html)$">

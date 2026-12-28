@@ -1,6 +1,8 @@
 // Main JavaScript - AM Psicología Madrid
 
 document.addEventListener('DOMContentLoaded', function() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
   // ============================================
   // MOBILE MENU
@@ -137,9 +139,15 @@ document.addEventListener('DOMContentLoaded', function() {
         const target = document.querySelector(href);
         if (target) {
           target.scrollIntoView({
-            behavior: 'smooth',
+            behavior: scrollBehavior,
             block: 'start'
           });
+          if (typeof target.focus === 'function') {
+            if (!target.hasAttribute('tabindex') && target.id) {
+              target.setAttribute('tabindex', '-1');
+            }
+            target.focus({ preventScroll: true });
+          }
         }
       }
     });
@@ -148,27 +156,27 @@ document.addEventListener('DOMContentLoaded', function() {
   // ============================================
   // INTERSECTION OBSERVER FOR ANIMATIONS
   // ============================================
-  const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -100px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Add animation class with slight delay to ensure smooth rendering
-        requestAnimationFrame(() => {
-          entry.target.classList.add('animate-fade-in-up');
-        });
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
   // Observe elements with data-animate attribute
-  document.querySelectorAll('[data-animate]').forEach(el => {
-    observer.observe(el);
-  });
+  const animated = document.querySelectorAll('[data-animate]');
+  if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+    animated.forEach(el => el.classList.add('animate-fade-in-up'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Add animation class with slight delay to ensure smooth rendering
+          requestAnimationFrame(() => {
+            entry.target.classList.add('animate-fade-in-up');
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -100px 0px'
+    });
+    animated.forEach(el => observer.observe(el));
+  }
 
   // ============================================
   // HERO CAROUSEL (if exists)
@@ -178,12 +186,12 @@ document.addEventListener('DOMContentLoaded', function() {
   if (heroSwiper && typeof Swiper !== 'undefined') {
     const swiper = new Swiper('.hero-swiper', {
       loop: true,
-      autoplay: {
+      autoplay: reduceMotion ? false : {
         delay: 6000,
         disableOnInteraction: false,
         pauseOnMouseEnter: true,
       },
-      speed: 1800,
+      speed: reduceMotion ? 0 : 1800,
       effect: 'fade',
       fadeEffect: {
         crossFade: true
@@ -210,57 +218,54 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!firstInvalid) firstInvalid = input;
       };
 
+      const setFieldState = (input, invalid, errorMsg, message) => {
+        input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        if (invalid) {
+          markInvalid(input);
+          if (input.type !== 'checkbox') input.classList.add('border-error');
+          if (errorMsg) {
+            if (message) errorMsg.textContent = message;
+            errorMsg.classList.remove('hidden');
+          }
+        } else {
+          if (input.type !== 'checkbox') input.classList.remove('border-error');
+          if (errorMsg) errorMsg.classList.add('hidden');
+        }
+      };
+
       inputs.forEach(input => {
         const errorMsg = input.parentElement.querySelector('.error-message');
 
         // Checkboxes (consentimiento RGPD): validar marcado, no el value
         if (input.type === 'checkbox') {
-          if (!input.checked) {
-            markInvalid(input);
-            if (errorMsg) errorMsg.classList.remove('hidden');
-          } else {
-            if (errorMsg) errorMsg.classList.add('hidden');
-          }
+          setFieldState(input, !input.checked, errorMsg);
           return;
         }
 
         if (!input.value.trim()) {
-          markInvalid(input);
-          input.classList.add('border-error');
-          if (errorMsg) {
-            errorMsg.textContent = 'Este campo es obligatorio';
-            errorMsg.classList.remove('hidden');
-          }
-        } else {
-          input.classList.remove('border-error');
-          if (errorMsg) errorMsg.classList.add('hidden');
+          setFieldState(input, true, errorMsg, 'Este campo es obligatorio');
+          return;
         }
 
         // Email validation
-        if (input.type === 'email' && input.value) {
+        if (input.type === 'email') {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           if (!emailRegex.test(input.value)) {
-            markInvalid(input);
-            input.classList.add('border-error');
-            if (errorMsg) {
-              errorMsg.textContent = 'Por favor, introduce un email válido';
-              errorMsg.classList.remove('hidden');
-            }
+            setFieldState(input, true, errorMsg, 'Por favor, introduce un email válido');
+            return;
           }
         }
 
         // Phone validation (Spanish format, with or without +34/0034 prefix)
-        if (input.type === 'tel' && input.value) {
+        if (input.type === 'tel') {
           const phoneRegex = /^(?:\+34|0034)?[6-9]\d{8}$/;
           if (!phoneRegex.test(input.value.replace(/[\s\-\.]/g, ''))) {
-            markInvalid(input);
-            input.classList.add('border-error');
-            if (errorMsg) {
-              errorMsg.textContent = 'Por favor, introduce un teléfono válido';
-              errorMsg.classList.remove('hidden');
-            }
+            setFieldState(input, true, errorMsg, 'Por favor, introduce un teléfono válido');
+            return;
           }
         }
+
+        setFieldState(input, false, errorMsg);
       });
 
       // Si no es válido, prevenir envío y enfocar el primer campo con error
@@ -277,32 +282,31 @@ document.addEventListener('DOMContentLoaded', function() {
       input.addEventListener('blur', function() {
         const errorMsg = this.parentElement.querySelector('.error-message');
 
-        if (this.type === 'checkbox') {
-          if (this.checked) {
-            if (errorMsg) errorMsg.classList.add('hidden');
-          } else {
-            if (errorMsg) errorMsg.classList.remove('hidden');
+        const setBlurState = (invalid, message) => {
+          this.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+          if (this.type !== 'checkbox') {
+            this.classList.toggle('border-error', invalid);
           }
+          if (errorMsg) {
+            if (invalid && message) errorMsg.textContent = message;
+            errorMsg.classList.toggle('hidden', !invalid);
+          }
+        };
+
+        if (this.type === 'checkbox') {
+          setBlurState(!this.checked);
           return;
         }
 
         if (!this.value.trim()) {
-          this.classList.add('border-error');
-          if (errorMsg) {
-            errorMsg.textContent = 'Este campo es obligatorio';
-            errorMsg.classList.remove('hidden');
-          }
+          setBlurState(true, 'Este campo es obligatorio');
           return;
         }
 
         if (this.type === 'email') {
           const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
           if (!emailRegex.test(this.value)) {
-            this.classList.add('border-error');
-            if (errorMsg) {
-              errorMsg.textContent = 'Por favor, introduce un email válido';
-              errorMsg.classList.remove('hidden');
-            }
+            setBlurState(true, 'Por favor, introduce un email válido');
             return;
           }
         }
@@ -310,17 +314,12 @@ document.addEventListener('DOMContentLoaded', function() {
         if (this.type === 'tel') {
           const phoneRegex = /^(?:\+34|0034)?[6-9]\d{8}$/;
           if (!phoneRegex.test(this.value.replace(/[\s\-\.]/g, ''))) {
-            this.classList.add('border-error');
-            if (errorMsg) {
-              errorMsg.textContent = 'Por favor, introduce un teléfono válido';
-              errorMsg.classList.remove('hidden');
-            }
+            setBlurState(true, 'Por favor, introduce un teléfono válido');
             return;
           }
         }
 
-        this.classList.remove('border-error');
-        if (errorMsg) errorMsg.classList.add('hidden');
+        setBlurState(false);
       });
     });
   });
@@ -342,7 +341,7 @@ document.addEventListener('DOMContentLoaded', function() {
     backToTop.addEventListener('click', () => {
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: scrollBehavior
       });
     });
   }
