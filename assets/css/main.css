@@ -147,8 +147,8 @@
     }
 }
 
-/* Initial state for animated elements */
-[data-animate] {
+/* Hide scroll-reveal elements only when JS is available (class set in <head>). */
+.js [data-animate] {
     opacity: 0;
     transform: translateY(30px);
     transition:
@@ -157,9 +157,14 @@
 }
 
 /* When animation is triggered */
-[data-animate].animate-fade-in-up {
+.js [data-animate].animate-fade-in-up {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Skip-link target: programmatically focused, no page-wide outline */
+#main:focus {
+    outline: none;
 }
 
 .animate-float {
@@ -449,5 +454,44 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.1),
         inset 0 -1px 0 rgba(0, 0, 0, 0.1);
     pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js [data-animate],
+    .js [data-animate].animate-fade-in-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .animate-float,
+    .swiper-slide img,
+    .ambient-light::before {
+        animation: none;
+    }
+
+    .swiper-slide img {
+        transform: none;
+    }
+
+    .card-elevated,
+    .cta-enhanced,
+    .image-hover-zoom img,
+    .card-shine::after,
+    .perspective-card,
+    .link-underline::after {
+        transition: none;
+    }
+
+    .card-elevated:hover,
+    .cta-enhanced:hover,
+    .image-hover-zoom:hover img,
+    .perspective-card:hover {
+        transform: none;
+    }
 }
 

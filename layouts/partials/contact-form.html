@@ -16,10 +16,13 @@
             name="name"
             id="name"
             required
+            autocomplete="name"
+            aria-invalid="false"
+            aria-describedby="name-error"
             class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
             placeholder="{{ .Site.Params.contactForm.namePlaceholder }}"
         >
-        <p class="error-message hidden text-error text-sm mt-1">Este campo es obligatorio</p>
+        <p id="name-error" class="error-message hidden text-error text-sm mt-1">Este campo es obligatorio</p>
     </div>
 
     <!-- Phone Field -->
@@ -32,10 +35,13 @@
             name="phone"
             id="phone"
             required
+            autocomplete="tel"
+            aria-invalid="false"
+            aria-describedby="phone-error"
             class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
             placeholder="{{ .Site.Params.contactForm.phonePlaceholder }}"
         >
-        <p class="error-message hidden text-error text-sm mt-1">Por favor, introduce un teléfono válido</p>
+        <p id="phone-error" class="error-message hidden text-error text-sm mt-1">Por favor, introduce un teléfono válido</p>
     </div>
 
     <!-- Email Field -->
@@ -48,10 +54,13 @@
             name="email"
             id="email"
             required
+            autocomplete="email"
+            aria-invalid="false"
+            aria-describedby="email-error"
             class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all"
             placeholder="{{ .Site.Params.contactForm.emailPlaceholder }}"
         >
-        <p class="error-message hidden text-error text-sm mt-1">Por favor, introduce un email válido</p>
+        <p id="email-error" class="error-message hidden text-error text-sm mt-1">Por favor, introduce un email válido</p>
     </div>
 
     <!-- Message Field -->
@@ -64,10 +73,13 @@
             id="message"
             rows="6"
             required
+            autocomplete="off"
+            aria-invalid="false"
+            aria-describedby="message-error"
             class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all resize-none"
             placeholder="{{ .Site.Params.contactForm.messagePlaceholder }}"
         ></textarea>
-        <p class="error-message hidden text-error text-sm mt-1">Este campo es obligatorio</p>
+        <p id="message-error" class="error-message hidden text-error text-sm mt-1">Este campo es obligatorio</p>
     </div>
 
     <!-- Hidden Fields for Formspree -->
@@ -83,12 +95,14 @@
             name="privacy_consent"
             id="privacy_consent"
             required
+            aria-invalid="false"
+            aria-describedby="privacy-consent-error"
             class="mt-1 h-4 w-4 rounded border-slate-300 text-accent-500 focus:ring-accent-500"
         >
         <label for="privacy_consent" class="text-sm text-slate-600 flex-1">
             He leído y acepto la <a href="/politica-privacidad/" class="underline text-accent-700 hover:text-accent-800">política de privacidad</a> y consiento el tratamiento de mis datos para responder a mi consulta. <span class="text-error">*</span>
         </label>
-        <p class="error-message hidden w-full text-error text-sm">Debes aceptar la política de privacidad</p>
+        <p id="privacy-consent-error" class="error-message hidden w-full text-error text-sm">Debes aceptar la política de privacidad</p>
     </div>
 
     <!-- Submit Button -->

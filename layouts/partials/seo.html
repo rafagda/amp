@@ -136,7 +136,7 @@
   )
 }}
 {{- if .IsPage }}
-  {{- $graph = $graph | append (dict
+  {{- $webpage := dict
     "@type" "WebPage"
     "@id" (printf "%s#webpage" .Permalink)
     "url" .Permalink
@@ -144,26 +144,37 @@
     "description" $pageDesc
     "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
     "about" (dict "@id" (printf "%s#organization" .Site.BaseURL))
-    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
-    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
     "author" (dict "@id" (printf "%s#person" .Site.BaseURL))
     "inLanguage" "es-ES"
-  ) }}
+  }}
+  {{- /* Igual que el sitemap: no serializar fechas cero (páginas sin date en frontmatter). */}}
+  {{- if not .Date.IsZero }}
+    {{- $webpage = merge $webpage (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) }}
+  {{- end }}
+  {{- if not .Lastmod.IsZero }}
+    {{- $webpage = merge $webpage (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}
+  {{- end }}
+  {{- $graph = $graph | append $webpage }}
 {{- end }}
 {{- if $isPost }}
-  {{- $graph = $graph | append (dict
+  {{- $article := dict
     "@type" "Article"
     "@id" (printf "%s#article" .Permalink)
     "headline" .Title
     "description" $articleDesc
     "image" $ogImage
-    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
-    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
     "author" (dict "@id" (printf "%s#person" .Site.BaseURL))
     "publisher" (dict "@id" (printf "%s#organization" .Site.BaseURL))
     "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
     "inLanguage" "es-ES"
-  ) }}
+  }}
+  {{- if not .Date.IsZero }}
+    {{- $article = merge $article (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) }}
+  {{- end }}
+  {{- if not .Lastmod.IsZero }}
+    {{- $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}
+  {{- end }}
+  {{- $graph = $graph | append $article }}
 {{- end }}
 
 <!-- JSON-LD Structured Data: Organization & MedicalBusiness -->
