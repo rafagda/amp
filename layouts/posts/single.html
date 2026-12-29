@@ -70,6 +70,79 @@
                 {{ .Content }}
             </div>
 
+            {{- $relatedServices := slice }}
+            {{- $seen := slice }}
+            {{- $serviceMap := dict
+              "fobias" (dict "href" "areas-intervencion/fobias/" "label" "Fobias")
+              "amaxofobia" (dict "href" "areas-intervencion/fobias/" "label" "Fobias")
+              "ansiedad" (dict "href" "areas-intervencion/ansiedad/" "label" "Ansiedad")
+              "depresión" (dict "href" "areas-intervencion/depresion/" "label" "Depresión")
+              "distimia" (dict "href" "areas-intervencion/depresion/" "label" "Depresión")
+              "depresión crónica" (dict "href" "areas-intervencion/depresion/" "label" "Depresión")
+              "estrés" (dict "href" "areas-intervencion/estres/" "label" "Estrés")
+              "trastornos alimentarios" (dict "href" "areas-intervencion/alimentacion/" "label" "Trastornos de alimentación")
+              "anorexia" (dict "href" "areas-intervencion/alimentacion/" "label" "Trastornos de alimentación")
+              "bulimia" (dict "href" "areas-intervencion/alimentacion/" "label" "Trastornos de alimentación")
+              "tlp" (dict "href" "areas-intervencion/personalidad/" "label" "Trastornos de la personalidad")
+              "personalidad" (dict "href" "areas-intervencion/personalidad/" "label" "Trastornos de la personalidad")
+              "terapia dbt" (dict "href" "areas-intervencion/personalidad/" "label" "Trastornos de la personalidad")
+              "familia" (dict "href" "terapias/familia/" "label" "Terapia familiar")
+              "terapia familiar" (dict "href" "terapias/familia/" "label" "Terapia familiar")
+              "celos" (dict "href" "terapias/familia/" "label" "Terapia familiar")
+              "desarrollo infantil" (dict "href" "terapias/infantil/" "label" "Psicología infantil")
+              "asertividad" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+              "comunicación" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+              "habilidades sociales" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+              "emociones" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+              "salud mental" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+              "bienestar" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+              "desarrollo personal" (dict "href" "terapias/adultos/" "label" "Terapia para adultos")
+            }}
+            {{- range .Params.tags }}
+              {{- with index $serviceMap (. | lower) }}
+                {{- if not (in $seen .href) }}
+                  {{- $seen = $seen | append .href }}
+                  {{- $relatedServices = $relatedServices | append . }}
+                {{- end }}
+              {{- end }}
+            {{- end }}
+            {{- $relatedServices = first 3 $relatedServices }}
+
+            <!-- Related services -->
+            <div class="mb-12 p-6 bg-slate-50 border border-slate-200 rounded-2xl">
+                <h2 class="text-lg font-display font-bold text-slate-800 mb-4">Servicios relacionados</h2>
+                <ul class="space-y-2">
+                    {{ range $relatedServices }}
+                    <li>
+                        <a href="{{ $.Site.BaseURL }}{{ .href }}" class="text-slate-700 hover:text-accent-600 font-medium transition-colors inline-flex items-center">
+                            <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            {{ .label }}
+                        </a>
+                    </li>
+                    {{ end }}
+                    {{ if not $relatedServices }}
+                    <li>
+                        <a href="{{ .Site.BaseURL }}terapias/adultos/" class="text-slate-700 hover:text-accent-600 font-medium transition-colors inline-flex items-center">
+                            <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            Terapia para adultos
+                        </a>
+                    </li>
+                    {{ end }}
+                    <li>
+                        <a href="{{ .Site.BaseURL }}tarifas/" class="text-slate-700 hover:text-accent-600 font-medium transition-colors inline-flex items-center">
+                            <svg class="w-4 h-4 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            Tarifas
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
             <!-- Author/Share Section -->
             <div class="border-t border-slate-200 pt-8 mt-12">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

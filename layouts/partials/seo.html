@@ -31,7 +31,7 @@
 <!-- Open Graph / Facebook -->
 <meta property="og:locale" content="{{ .Site.Params.seo.locale }}" />
 <meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}" />
-<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Params.seoTitleSuffix }}{{ end }}" />
+<meta property="og:title" content="{{ partial "seo-title.html" (dict "page" . "social" true) }}" />
 <meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:site_name" content="{{ .Site.Title }}" />
@@ -49,7 +49,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="{{ .Site.Params.seo.twitterCreator }}" />
 <meta name="twitter:creator" content="{{ .Site.Params.seo.twitterCreator }}" />
-<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Params.seoTitleSuffix }}{{ end }}" />
+<meta name="twitter:title" content="{{ partial "seo-title.html" (dict "page" . "social" true) }}" />
 <meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
 <meta name="twitter:image" content="{{ $ogImage }}" />
 
@@ -136,11 +136,13 @@
   )
 }}
 {{- if .IsPage }}
+  {{- $pageName := .Title }}
+  {{- with .Params.seoTitle }}{{ $pageName = . }}{{ end }}
   {{- $webpage := dict
     "@type" "WebPage"
     "@id" (printf "%s#webpage" .Permalink)
     "url" .Permalink
-    "name" .Title
+    "name" $pageName
     "description" $pageDesc
     "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
     "about" (dict "@id" (printf "%s#organization" .Site.BaseURL))

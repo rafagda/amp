@@ -8,7 +8,7 @@
     <!-- Comprehensive SEO -->
     {{ partial "seo.html" . }}
 
-    <title>{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.name }} - AM Psicología{{ else }}{{ .Title }} - {{ .Site.Params.seoTitleSuffix }}{{ end }}</title>
+    <title>{{ partial "seo-title.html" (dict "page" .) }}</title>
 
     <!-- Favicon -->
     <link rel="icon" href="{{ .Site.BaseURL }}images/amp.svg" type="image/svg+xml">

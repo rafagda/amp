@@ -1,0 +1,16 @@
+{{- /* Título de búsqueda/redes. seoTitle en frontmatter lo sustituye por completo;
+       si no está, se mantiene el título actual (home distinto en <title> vs OG). */ -}}
+{{- $social := .social | default false -}}
+{{- $p := .page -}}
+{{- $title := printf "%s - %s" $p.Title $p.Site.Params.seoTitleSuffix -}}
+{{- if $p.IsHome -}}
+  {{- if $social -}}
+    {{- $title = $p.Site.Title -}}
+  {{- else -}}
+    {{- $title = printf "%s | %s - AM Psicología" $p.Site.Title $p.Site.Params.name -}}
+  {{- end -}}
+{{- end -}}
+{{- with $p.Params.seoTitle -}}
+  {{- $title = . -}}
+{{- end -}}
+{{- return $title -}}
