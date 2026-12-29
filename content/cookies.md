@@ -1,6 +1,7 @@
 +++
 type = "legal"
 title = "Política de Cookies"
+description = "Política de cookies de AM Psicología Madrid: tipos de cookies utilizadas y cómo gestionar el consentimiento."
 draft = false
 +++
 

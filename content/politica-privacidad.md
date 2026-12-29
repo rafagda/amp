@@ -1,6 +1,7 @@
 +++
 type = "legal"
 title = "Política de Privacidad"
+description = "Política de privacidad de AM Psicología Madrid: tratamiento de datos personales conforme al RGPD y la LOPDGDD."
 draft = false
 +++
 

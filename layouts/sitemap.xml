@@ -1,10 +1,12 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {{- range .Data.Pages }}
-  {{- /* Fuera del sitemap: páginas deshabilitadas y páginas noindex (sitemap y
-         meta robots deben ser coherentes; GSC reporta "Crawled - currently not
-         indexed" si el sitemap incluye páginas noindex) */}}
-  {{- if and .Permalink (not .Sitemap.Disable) (not (partial "page-noindex.html" .)) }}
+  {{- /* Fuera del sitemap: páginas deshabilitadas, páginas noindex, listados
+         de taxonomía (/tags/, /categories/) y páginas legales. El sitemap y
+         meta robots deben ser coherentes en noindex; GSC reporta "Crawled -
+         currently not indexed" si el sitemap incluye páginas noindex.
+         Las páginas legales siguen siendo index, follow. */}}
+  {{- if and .Permalink (not .Sitemap.Disable) (not (partial "page-noindex.html" .)) (ne .Kind "taxonomy") (ne .Type "legal") }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}

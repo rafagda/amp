@@ -15,6 +15,14 @@ npm ci
 hugo --minify --cleanDestinationDir --ignoreCache
 test -f dist/.htaccess
 grep -q "Strict-Transport-Security" dist/.htaccess
+failed=0
+for f in dist/tags/*/index.html dist/categories/*/index.html; do
+  if grep -qE "No hay etiquetas disponibles aún|No hay categorías disponibles aún" "$f"; then
+    echo "Empty taxonomy term page: $f"
+    failed=1
+  fi
+done
+test "$failed" -eq 0
 ```
 
 La salida queda en `dist/`. Vista previa: `hugo server -D` → http://localhost:1313/
