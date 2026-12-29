@@ -20,17 +20,17 @@ Es una entrevista informativa donde podremos conocernos, valorar tu situación y
 
 ---
 
-### Terapia individual adultos
+### [Terapia individual adultos](/terapias/adultos/)
 - **Sesión individual**: 65€
 - **Bono 4 sesiones**: 240€ (60€ por sesión)
 - **Duración**: 50-60 minutos
 
-### Terapia infantil y adolescentes
+### [Terapia infantil y adolescentes](/terapias/infantil/)
 - **Sesión individual**: 60€
 - **Bono 4 sesiones**: 220€ (55€ por sesión)
 - **Duración**: 50-60 minutos
 
-### Terapia de pareja
+### [Terapia de pareja](/terapias/pareja/)
 - **Sesión**: 85€
 - **Bono 4 sesiones**: 320€ (80€ por sesión)
 - **Duración**: 75 minutos
@@ -46,10 +46,10 @@ Es una entrevista informativa donde podremos conocernos, valorar tu situación y
 - **Duración**: 50-60 minutos
 
 ### Otros servicios
-- **Terapia y mediación familiar**: A consultar
-- **Evaluaciones psicopedagógicas**: A consultar
-- **Informes periciales**: A consultar
-- **Coaching personal**: 65€ por sesión
+- **[Terapia y mediación familiar](/terapias/familia/)**: A consultar
+- **[Evaluaciones psicopedagógicas](/terapias/informes/)**: A consultar
+- **[Informes periciales](/terapias/informes/)**: A consultar
+- **[Coaching personal](/terapias/coaching/)**: 65€ por sesión
 
 ## Información sobre los bonos
 
