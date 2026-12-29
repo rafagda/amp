@@ -1,12 +1,9 @@
 RewriteEngine On
 
-# Redirect non-www to www
+# Canonical HTTPS + www in a single 301 hop (path and query string preserved)
+RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^ampsicologiamadrid\.com$ [NC]
-RewriteRule ^(.*)$ https://www.ampsicologiamadrid.com/$1 [L,R=301]
-
-# Force HTTPS
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule ^(.*)$ https://www.ampsicologiamadrid.com%{REQUEST_URI} [L,R=301]
 
 # Serve Hugo's custom 404 page
 ErrorDocument 404 /404.html
