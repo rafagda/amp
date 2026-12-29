@@ -1,6 +1,7 @@
 +++
 type = "legal"
 title = "Aviso Legal"
+description = "Aviso legal de AM Psicología Madrid: datos del titular, condiciones de uso y responsabilidades del sitio web."
 draft = false
 +++
 

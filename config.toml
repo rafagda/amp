@@ -268,7 +268,7 @@ target = "assets/vendor/swiper"
 
 [[menu.main]]
     name = "áreas intervención"
-    url = "#"
+    url = "/areas-intervencion/"
     weight = 3
 
 [[menu.main]]
