@@ -34,7 +34,7 @@ La salida queda en `dist/`. Vista previa: `hugo server -D` → http://localhost:
 3. El merge requiere el check `build` y una review.
 4. Borra la rama head después del merge.
 
-Un push a `master` construye y despliega el sitio (`.github/workflows/build.yml`).
+Un push a `master` construye y despliega el sitio (`.github/workflows/build.yml`): `lftp mirror --reverse --delete` sube `dist/` al document root y borra en el servidor lo que ya no está en el build. En pull requests del mismo repo el mismo mirror corre con `--dry-run` y deja el listado en el resumen del job. No borra ficheros del hosting que el build no genera: `google*.html`, `BingSiteAuth.xml`, `.well-known/`, `defaultsite/`, `logs/`, `log/`, `*.log`, `error_log`, `cgi-bin/`, `php.ini`, `.user.ini`, `.ftpquota`.
 
 ## Commits y títulos de PR
 
