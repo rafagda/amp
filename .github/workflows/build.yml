@@ -88,10 +88,13 @@ jobs:
 
           remote_path="/"
           log="$(mktemp)"
+          listing="$(mktemp)"
           # Keep host-managed files that the Hugo build does not publish.
           # --delete only removes unmatched paths under remote_path, never rm -rf /.
+          # cd to / and mirror into . so SFTP lists the document root; mirroring
+          # onto / made the first dry-run treat the live site as empty.
           set -f
-          mirror_cmd="mirror ${dry_run} --reverse --delete --verbose --parallel=4 --exclude-glob google*.html --exclude BingSiteAuth.xml --exclude-glob .well-known --exclude-glob .well-known/** --exclude-glob defaultsite --exclude-glob defaultsite/** --exclude-glob logs --exclude-glob logs/** --exclude-glob log --exclude-glob log/** --exclude-glob *.log --exclude error_log --exclude-glob cgi-bin --exclude-glob cgi-bin/** --exclude php.ini --exclude .user.ini --exclude .ftpquota dist/ ${remote_path}"
+          mirror_cmd="mirror ${dry_run} --reverse --delete --verbose --parallel=4 --exclude-glob google*.html --exclude BingSiteAuth.xml --exclude-glob .well-known --exclude-glob .well-known/** --exclude-glob defaultsite --exclude-glob defaultsite/** --exclude-glob logs --exclude-glob logs/** --exclude-glob log --exclude-glob log/** --exclude-glob *.log --exclude error_log --exclude-glob cgi-bin --exclude-glob cgi-bin/** --exclude php.ini --exclude .user.ini --exclude .ftpquota dist/ ."
           lftp --norc <<EOF | tee "$log"
           set cmd:fail-exit yes
           set sftp:auto-confirm yes
@@ -99,9 +102,18 @@ jobs:
           set net:max-retries 3
           set net:timeout 30
           open sftp://${SFTP_HOST}
+          cd ${remote_path}
+          cls -1 . > ${listing}
           ${mirror_cmd}
           quit
           EOF
+
+          if ! grep -Eq '(^|/)index\.html$' "$listing"; then
+            echo "Remote listing of ${remote_path} does not include index.html; refusing to sync."
+            echo "Remote listing:"
+            cat "$listing"
+            exit 1
+          fi
 
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             # lftp quotes paths as `name'
@@ -137,5 +149,5 @@ jobs:
               else
                 echo "Nada."
               fi
-            } >> "$GITHUB_STEP_SUMMARY"
+            } | tee -a "$GITHUB_STEP_SUMMARY"
           fi
