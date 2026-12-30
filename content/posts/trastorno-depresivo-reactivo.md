@@ -1,8 +1,9 @@
 +++
 date = 2024-05-28T10:00:00+01:00
 author = "Alaitz Martínez Latorre"
-title = "Depresión reactiva: cuando las circunstancias nos sobrepasan"
-description = "Trastorno depresivo reactivo: cuando la depresión surge como respuesta a eventos vitales estresantes. Síntomas, causas y tratamiento psicológico efectivo para la recuperación."
+title = "Trastorno depresivo reactivo: cuando las circunstancias nos sobrepasan"
+seoTitle = "Trastorno depresivo reactivo: síntomas y cómo afrontarlo"
+description = "Qué es el trastorno depresivo reactivo o depresión reactiva, qué lo desencadena, cuáles son sus síntomas y cómo afrontarlo con apoyo psicológico."
 keywords = ["trastorno depresivo reactivo", "depresión reactiva", "depresión situacional", "tratamiento depresión", "depresión por estrés", "terapia depresión"]
 tags = ["depresión", "estrés", "salud mental", "tratamiento", "bienestar"]
 categories = ["Trastornos", "Bienestar"]
@@ -13,7 +14,7 @@ image = "images/trastorno-depresivo-reactivo.jpg"
 alt = "Trastorno depresivo reactivo"
 +++
 
-Una **depresión reactiva** es una alteración del estado de ánimo que surge como respuesta a un acontecimiento externo que nos ha generado un alto nivel de estrés o dolor emocional.
+El trastorno depresivo reactivo, o depresión reactiva, es una alteración del estado de ánimo que surge como respuesta a un acontecimiento externo que nos ha generado un alto nivel de estrés o dolor emocional.
 
 ## ¿Qué desencadena una depresión reactiva?
 
@@ -46,3 +47,21 @@ Estamos en constante relación con nuestro entorno, y cuando se produce una circ
 **Terapia psicológica**: El apoyo profesional es fundamental para superar una depresión reactiva. En terapia aprenderás a comprender mejor tus emociones, desarrollar nuevas estrategias de afrontamiento y modificar patrones de pensamiento que mantienen el malestar.
 
 Recuerda que esta depresión está vinculada a circunstancias externas específicas. Con el apoyo adecuado y tiempo, es posible superarla y recuperar tu bienestar emocional.
+
+## Preguntas frecuentes sobre la depresión reactiva
+
+**¿Qué es el trastorno depresivo reactivo?**
+
+Es una depresión que aparece como respuesta a una situación externa muy estresante o dolorosa, como una ruptura sentimental, la pérdida de un ser querido, el desempleo o un cambio vital importante.
+
+**¿Cuáles son los síntomas de la depresión reactiva?**
+
+Entre los más habituales están la tristeza persistente, la pérdida de la capacidad de disfrutar (anhedonia), la culpabilidad, el aislamiento social y las dificultades de concentración.
+
+**¿La depresión reactiva puede ir acompañada de ansiedad?**
+
+A menudo sí. La ansiedad acompaña con frecuencia a la depresión, y técnicas como la respiración profunda o el mindfulness pueden ayudar a gestionarla.
+
+**¿Se puede superar una depresión reactiva?**
+
+Esta depresión está vinculada a circunstancias externas concretas. Con el apoyo adecuado y tiempo, es posible superarla y recuperar el bienestar emocional.

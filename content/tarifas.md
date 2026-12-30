@@ -1,10 +1,11 @@
 +++
 type = "tarifas"
-title = "Tarifas"
-description = "Tarifas de psicología en Madrid. Precios transparentes para terapia individual, pareja, infantil y familiar. Primera consulta gratuita. Consulta nuestras ofertas y bonos."
+title = "Precios y tarifas de psicología en Madrid"
+seoTitle = "Precios psicólogo y terapia de pareja en Madrid"
+description = "Precios de psicología en Madrid Centro: terapia de pareja 85 € (75 min), sesión individual 65 € y primera consulta gratuita. Bonos de 4 sesiones."
 keywords = ["tarifas psicólogo Madrid", "precio terapia Madrid", "cuánto cuesta psicólogo Madrid", "precio sesión psicólogo", "tarifas terapia pareja", "precio psicólogo infantil", "primera consulta gratis Madrid"]
 draft = false
-subtitle = "Información clara y transparente sobre los precios de los servicios psicológicos"
+subtitle = "Aquí tienes los precios de cada servicio, sin letra pequeña. La primera consulta es gratuita: es una entrevista informativa para conocernos, valorar tu situación y resolver tus dudas, sin compromiso."
 [thumbnail]
 image = "/images/tarifas.jpg"
 alt = "Tarifas de psicología en Madrid"
@@ -46,7 +47,7 @@ Es una entrevista informativa donde podremos conocernos, valorar tu situación y
 - **Duración**: 50-60 minutos
 
 ### Otros servicios
-- **[Terapia y mediación familiar](/terapias/familia/)**: A consultar
+- **[Terapia y mediación familiar](/terapias/familia/)**: A consultar. Cada familia es diferente, así que estaré encantada de escucharos y prepararos un presupuesto personalizado. Podéis escribirme o llamarme al 686 898 494.
 - **[Evaluaciones psicopedagógicas](/terapias/informes/)**: A consultar
 - **[Informes periciales](/terapias/informes/)**: A consultar
 - **[Coaching personal](/terapias/coaching/)**: 65€ por sesión
@@ -74,6 +75,28 @@ Aceptamos las siguientes formas de pago para tu comodidad:
 - Todos los servicios están **exentos de IVA**, según la legislación vigente para actividades sanitarias.
 - Si necesitas factura, se emitirá sin problema tras cada sesión o al adquirir un bono.
 - En caso de no poder asistir a una sesión, te pido que me avises con al menos **24 horas de antelación** para poder reprogramarla.
+
+## Preguntas frecuentes sobre precios
+
+**¿Cuánto cuesta una terapia de pareja?**
+
+La sesión de terapia de pareja cuesta 85 € y dura 75 minutos. Si preferís comprometeros con el proceso, el bono de 4 sesiones cuesta 320 € (80 € por sesión). La terapia de pareja también puede hacerse online. [Ver cómo trabajamos en terapia de pareja](/terapias/pareja/)
+
+**¿Cuánto cuesta una sesión de psicólogo?**
+
+La sesión individual para adultos cuesta 65 € y dura entre 50 y 60 minutos; con el bono de 4 sesiones, cada sesión sale a 60 € (240 €). La terapia online tiene el mismo precio. La terapia infantil y de adolescentes cuesta 60 € la sesión, o 55 € con bono.
+
+**¿La primera consulta tiene coste?**
+
+No. La primera consulta es gratuita. Es una entrevista informativa donde podremos conocernos, valorar tu situación y resolver todas tus dudas sobre el proceso terapéutico, sin compromiso.
+
+**¿Cuánto cuesta la terapia familiar?**
+
+El precio de la terapia y la mediación familiar se adapta a cada caso, por eso figura como «A consultar». Si me contáis vuestra situación, os preparo un presupuesto personalizado sin compromiso. Podéis escribirme desde el formulario de contacto o llamarme al 686 898 494. [Terapia familiar](/terapias/familia/)
+
+**¿Los precios incluyen IVA? ¿Puedo pedir factura?**
+
+Todos los servicios están exentos de IVA, según la legislación vigente para actividades sanitarias. Si necesitas factura, se emite sin problema tras cada sesión o al adquirir un bono.
 
 ## ¿Tienes dudas?
 

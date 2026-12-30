@@ -8,9 +8,11 @@
             <h1 class="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-3 mt-2">
                 {{ .Title }}
             </h1>
-            {{ if .Description }}
+            {{ $lead := .Description }}
+            {{ with .Params.subtitle }}{{ $lead = . }}{{ end }}
+            {{ if $lead }}
             <p class="text-lg text-slate-600">
-                {{ .Description }}
+                {{ $lead }}
             </p>
             {{ end }}
         </div>
@@ -20,6 +22,7 @@
 {{- $isArea := eq .Type "areas-intervencion" }}
 {{- $ctaTitle := .Site.Params.ctaQuestions.therapyTitle }}
 {{- $ctaSubtitle := .Site.Params.ctaQuestions.therapySubtitle }}
+{{- with .Params.ctaSubtitle }}{{ $ctaSubtitle = . }}{{ end }}
 {{- $otherTitle := .Site.Params.sidebar.otherTherapies }}
 {{- $menuName := "terapias" }}
 {{- $listClass := "space-y-3" }}

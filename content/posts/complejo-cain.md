@@ -2,7 +2,8 @@
 date = 2022-02-25T10:00:00+01:00
 author = "Alaitz Martínez Latorre"
 title = "El complejo de Caín: los celos del hermano mayor"
-description = "El complejo de Caín: rivalidad, envidia y celos entre hermanos. Causas, consecuencias y cómo abordar la rivalidad fraterna desde la psicología y la terapia familiar."
+seoTitle = "Complejo de Caín: celos del hermano mayor ante un bebé"
+description = "Qué es el complejo de Caín, por qué aparecen los celos del hermano mayor cuando nace un bebé, cómo identificarlos y cómo acompañarlos en familia."
 keywords = ["complejo de Caín", "rivalidad hermanos", "envidia hermanos", "celos fraternos", "relaciones hermanos", "terapia familiar", "conflictos hermanos"]
 tags = ["familia", "celos", "terapia familiar", "relaciones", "desarrollo infantil"]
 categories = ["Familia", "Desarrollo Personal"]
@@ -49,3 +50,5 @@ Es normal que existan algunos celos entre hermanos durante los primeros años de
 **Dedica tiempo individual**: Asegúrate de pasar momentos especiales a solas con cada hijo, para que ambos se sientan importantes.
 
 Si los celos persisten o se intensifican, considera buscar ayuda profesional para acompañar a tu familia en esta transición.
+
+Si los celos entre hermanos están afectando a la convivencia en casa, la [terapia familiar](/terapias/familia/) puede ayudaros a acompañar esta etapa.

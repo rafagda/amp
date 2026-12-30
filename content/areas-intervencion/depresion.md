@@ -27,3 +27,5 @@ Hablamos de depresión clínica cuando los sentimientos de tristeza, pérdida, i
 ## ¿Cómo podemos ayudarte?
 
 A través de la **psicoterapia** te ayudaremos a conocerte mejor, identificar patrones de pensamiento negativos y desarrollar nuevas formas de pensar, sentir y actuar. La depresión tiene tratamiento y es posible recuperar el bienestar emocional.
+
+[Qué es la distimia y cómo se trata](/posts/distimia/)

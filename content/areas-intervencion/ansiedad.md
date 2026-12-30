@@ -35,3 +35,5 @@ La ansiedad puede manifestarse con síntomas como taquicardias, tensión muscula
 Con **terapia psicológica individualizada** y adaptada a tu caso específico, aprenderás a identificar y gestionar tu ansiedad de forma eficaz. Trabajaremos para que recuperes el control sobre tus emociones y tu vida cotidiana.
 
 No estás solo/a en esto. La ansiedad se puede superar con el tratamiento adecuado y el apoyo profesional necesario.
+
+[Emociones: ¿las controlas o te controlan?](/posts/control-emociones/)

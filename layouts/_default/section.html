@@ -49,9 +49,11 @@
                             </a>
                         </h2>
 
-                        {{ if .Description }}
+                        {{ $cardLead := .Description }}
+                        {{ with .Params.subtitle }}{{ $cardLead = . }}{{ end }}
+                        {{ if $cardLead }}
                         <p class="text-slate-600 mb-4 leading-relaxed line-clamp-3">
-                            {{ .Description }}
+                            {{ $cardLead }}
                         </p>
                         {{ else if .Params.description }}
                         <p class="text-slate-600 mb-4 leading-relaxed line-clamp-3">

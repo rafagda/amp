@@ -1,6 +1,8 @@
 +++
-title = "Informes Periciales"
-description = "Informes periciales psicológicos en Madrid. Psicóloga forense colegiada especialista en informes de custodia, violencia de género, daño psicológico y peritajes judiciales."
+title = "Informes periciales psicológicos y peritaje forense en Madrid"
+seoTitle = "Informe psicológico forense y perito psicólogo en Madrid"
+description = "Informes periciales psicológicos en Madrid, presenciales u online. Psicóloga forense colegiada especialista en custodia, familia, laboral, civil y penal."
+subtitle = "Informes periciales psicológicos en Madrid, presenciales u online. Psicóloga forense colegiada especialista en informes de custodia, violencia de género, daño psicológico y peritajes judiciales."
 keywords = ["informes periciales Madrid", "psicóloga forense Madrid", "peritaje psicológico Madrid", "informe custodia", "psicología forense", "perito psicólogo Madrid", "informe pericial judicial"]
 showHome = false
 weight = 6
@@ -43,6 +45,10 @@ Un informe pericial psicológico es un documento técnico en el que el profesion
 - Evaluación en delitos sexuales
 - Valoración de imputabilidad
 - Evaluación de estado mental en momentos específicos
+
+## Perito psicólogo en procesos judiciales
+
+Como perito psicólogo, elaboro informes periciales tanto por designación judicial como a petición de las partes (peritación privada o de parte). Si necesitas un informe psicológico forense, en la entrevista inicial te explico el proceso y resolvemos tus dudas. La primera toma de contacto puede hacerse de forma presencial en Madrid Centro, Moncloa, Argüelles, o bien online.
 
 ## ¿Cómo trabajamos?
 

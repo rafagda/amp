@@ -1,6 +1,8 @@
 +++
-title = "Coaching"
-description = "Coaching personal y profesional en Madrid. Alcanza tus objetivos, desarrolla tu potencial y mejora tu liderazgo. Coach certificada con experiencia en coaching ejecutivo y personal."
+title = "Coaching personal y profesional en Madrid"
+seoTitle = "Coaching personal y profesional en Madrid | AM Psicología"
+description = "Coaching personal y profesional en Madrid con una psicóloga sanitaria. Define tus objetivos y da pasos concretos. Primera consulta gratuita."
+subtitle = "Coaching personal y profesional en Madrid. Alcanza tus objetivos, desarrolla tu potencial y mejora tu liderazgo. Psicóloga sanitaria con experiencia en coaching ejecutivo y personal."
 keywords = ["coaching Madrid", "coach personal Madrid", "coaching ejecutivo Madrid", "coaching profesional", "desarrollo personal Madrid", "liderazgo coaching", "coach Madrid centro"]
 showHome = true
 weight = 5
@@ -27,6 +29,14 @@ El coaching es especialmente útil cuando:
 - Quieres mejorar tu gestión del tiempo y productividad
 - Deseas clarificar tu propósito y dirección vital
 
+## Coaching personal o coaching profesional: ¿cuál necesitas?
+
+El coaching personal te ayuda a aclarar qué quieres en tu vida, tomar decisiones importantes o encontrar una dirección que tenga sentido para ti. El coaching profesional se centra en tus objetivos laborales: desarrollar habilidades de liderazgo, gestionar mejor tu tiempo o afrontar un cambio de etapa profesional. En ambos casos partimos de tus fortalezas y trabajamos con objetivos concretos.
+
+## ¿Coaching o terapia psicológica?
+
+El coaching se centra en el presente y el futuro, y trabaja desde tus fortalezas para conseguir metas concretas. La terapia psicológica profundiza también en el malestar emocional y en lo que lo mantiene. Si no tienes claro cuál encaja mejor contigo, lo vemos juntas en la primera consulta gratuita. [Terapia para adultos](/terapias/adultos/)
+
 ## ¿Cómo trabajamos?
 
 A través de **conversaciones estructuradas**, te acompaño en un proceso donde:
@@ -41,4 +51,4 @@ El proceso de coaching es **confidencial y orientado a resultados**, diseñado e
 
 ## Formato de las sesiones
 
-Las sesiones tienen una duración de 60 minutos. La frecuencia y número total de sesiones se establecen en función de los objetivos a trabajar, generalmente entre 6 y 12 sesiones.
+Las sesiones tienen una duración de 60 minutos. La frecuencia y número total de sesiones se establecen en función de los objetivos a trabajar, generalmente entre 6 y 12 sesiones. El coaching personal cuesta 65 € por sesión. [Ver tarifas](/tarifas/)

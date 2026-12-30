@@ -1,6 +1,9 @@
 +++
-title = "Terapia de Pareja"
-description = "Terapia de pareja en Madrid Centro. Resuelve conflictos, mejora la comunicación y fortalece tu relación. Psicóloga especialista en terapia de pareja con más de 15 años de experiencia. Primera consulta gratuita."
+title = "Terapia de pareja en Madrid"
+seoTitle = "Terapia de pareja en Madrid Centro | AM Psicología"
+description = "Terapia de pareja presencial en Madrid Centro (Moncloa, Argüelles) u online. Mejorad la comunicación y resolved conflictos. Primera consulta gratuita."
+subtitle = "Si sentís que os habéis distanciado, que discutís siempre por lo mismo o que os cuesta hablar sin haceros daño, la terapia de pareja os ofrece un espacio neutral para entender qué está pasando y volver a encontraros. Os acompaño en mi consulta de Madrid Centro, Moncloa, Argüelles (Calle Hilarión Eslava), o bien online."
+ctaSubtitle = "¿Queréis dar el primer paso? Pedid vuestra primera consulta gratuita en el 686 898 494 o a través del formulario. Os atenderé en la consulta de Madrid Centro, Moncloa, Argüelles, o bien online."
 keywords = ["terapia pareja Madrid", "psicólogo pareja Madrid", "terapia matrimonial Madrid", "problemas pareja", "crisis pareja Madrid", "mejorar relación pareja", "terapia parejas Madrid centro"]
 showHome = true
 weight = 2
@@ -38,6 +41,28 @@ Utilizamos **enfoques cognitivo-conductual y sistémico**, terapias con evidenci
 - Modificación de expectativas y creencias irracionales
 - Fortalecimiento del vínculo emocional
 
+También podéis [aprender a comunicaros de forma asertiva](/posts/asertividad/).
+
 ## Formato de las sesiones
 
-Las sesiones tienen una duración de 60 minutos y la frecuencia se acuerda según las necesidades de cada pareja. Buscamos crear un espacio seguro donde ambos podáis expresaros y trabajar juntos hacia una relación más satisfactoria.
+Las sesiones tienen una duración de 75 minutos y la frecuencia se acuerda según las necesidades de cada pareja. Podéis hacerlas de forma presencial, en la consulta de Madrid Centro, Moncloa, Argüelles, o bien online. La sesión de terapia de pareja cuesta 85 €, y también hay un bono de 4 sesiones por 320 € (80 € por sesión). [Ver todas las tarifas](/tarifas/) Buscamos crear un espacio seguro donde ambos podáis expresaros y trabajar juntos hacia una relación más satisfactoria.
+
+## Cómo es la primera sesión de pareja
+
+La primera consulta es gratuita. Es una entrevista informativa para conoceros, escuchar qué os preocupa y explicaros cómo podemos trabajar. No hay ningún compromiso: después decidís con calma si queréis empezar.
+
+[cuánto cuesta la terapia de pareja y cómo es la primera sesión](/posts/precio-terapia-de-pareja/)
+
+## Preguntas frecuentes sobre la terapia de pareja
+
+**¿Tenemos que estar en crisis para venir?**
+
+No. Muchas parejas acuden cuando notan distancia, discusiones que se repiten o cambios vitales importantes, y también para cuidar la relación antes de que el malestar crezca.
+
+**¿Se puede hacer terapia de pareja online?**
+
+Sí. La terapia de pareja puede hacerse de forma presencial en la consulta o bien online.
+
+**¿Cuánto duran las sesiones de pareja?**
+
+Las sesiones de terapia de pareja duran 75 minutos.
