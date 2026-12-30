@@ -53,17 +53,89 @@ jobs:
           done
           exit "$failed"
 
-      - name: Deploy via SFTP
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: wlixcc/SFTP-Deploy-Action@da88a4dbe95286266bbac3c0b2b8284048d20c8f # v1.2.4
-        with:
-          server: ${{ secrets.SFTP_HOST }}
-          port: 22
-          username: ${{ secrets.SFTP_USERNAME }}
-          password: ${{ secrets.SFTP_PASSWORD }}
-          # ./dist/* skips dotfiles because OpenSSH sftp glob does not match names
-          # starting with a dot. ./dist/. uploads the directory contents, including
-          # .htaccess, into remote_path / without creating a dist/ subdirectory.
-          local_path: ./dist/.
-          remote_path: /
-          sftp_only: true
+      # lftp mirror --delete is scoped to remote_path / (the site document root).
+      # Do not use wlixcc delete_remote_files: with remote_path / it runs rm -rf /.
+      - name: Sync dist via SFTP
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          dry_run=""
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            dry_run="--dry-run"
+            if [ -z "${SFTP_HOST}" ] || [ -z "${SFTP_USERNAME}" ] || [ -z "${SFTP_PASSWORD}" ]; then
+              echo "SFTP secrets are not available; skipping deploy preview."
+              {
+                echo "## Vista previa del sync SFTP"
+                echo
+                echo "Secretos SFTP no disponibles (p. ej. PR desde un fork). Se omite el dry-run."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends lftp
+
+          umask 077
+          netrc="${HOME}/.netrc"
+          trap 'rm -f "$netrc"' EXIT
+          printf 'machine %s\nlogin %s\npassword %s\n' "$SFTP_HOST" "$SFTP_USERNAME" "$SFTP_PASSWORD" > "$netrc"
+
+          remote_path="/"
+          log="$(mktemp)"
+          # Keep host-managed files that the Hugo build does not publish.
+          # --delete only removes unmatched paths under remote_path, never rm -rf /.
+          set -f
+          mirror_cmd="mirror ${dry_run} --reverse --delete --verbose --parallel=4 --exclude-glob google*.html --exclude BingSiteAuth.xml --exclude-glob .well-known --exclude-glob .well-known/** --exclude-glob defaultsite --exclude-glob defaultsite/** --exclude-glob logs --exclude-glob logs/** --exclude-glob log --exclude-glob log/** --exclude-glob *.log --exclude error_log --exclude-glob cgi-bin --exclude-glob cgi-bin/** --exclude php.ini --exclude .user.ini --exclude .ftpquota dist/ ${remote_path}"
+          lftp --norc <<EOF | tee "$log"
+          set cmd:fail-exit yes
+          set sftp:auto-confirm yes
+          set xfer:make-backup no
+          set net:max-retries 3
+          set net:timeout 30
+          open sftp://${SFTP_HOST}
+          ${mirror_cmd}
+          quit
+          EOF
+
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # lftp quotes paths as `name'
+            deletes="$(grep -E '^Removing old (file|directory) ' "$log" | sed -E "s/^Removing old (file|directory) \`//; s/'$//" || true)"
+            uploads="$(grep -E '^Transferring file ' "$log" | sed -E "s/^Transferring file \`//; s/'$//" || true)"
+            orphans=""
+            if [ -n "$deletes" ]; then
+              while IFS= read -r path; do
+                [ -z "$path" ] && continue
+                if printf '%s\n' "$uploads" | grep -Fxq -- "$path"; then
+                  continue
+                fi
+                orphans="${orphans}${path}"$'\n'
+              done <<< "$deletes"
+            fi
+            {
+              echo "## Vista previa del sync SFTP (dry-run)"
+              echo
+              echo "Solo lectura. El sync real con borrados corre únicamente en push a \`master\`."
+              echo
+              echo "### Borraría (huérfanos)"
+              echo
+              if [ -n "$orphans" ]; then
+                printf '%s' "$orphans" | sed '/^$/d' | sed 's/^/- `/' | sed 's/$/`/'
+              else
+                echo "Nada."
+              fi
+              echo
+              echo "### Subiría"
+              echo
+              if [ -n "$uploads" ]; then
+                printf '%s\n' "$uploads" | sed 's/^/- `/' | sed 's/$/`/'
+              else
+                echo "Nada."
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
