@@ -82,31 +82,55 @@ jobs:
           sudo apt-get install -y --no-install-recommends lftp
 
           umask 077
-          netrc="${HOME}/.netrc"
-          trap 'rm -f "$netrc"' EXIT
-          printf 'machine %s\nlogin %s\npassword %s\n' "$SFTP_HOST" "$SFTP_USERNAME" "$SFTP_PASSWORD" > "$netrc"
-
-          remote_path="/"
           log="$(mktemp)"
           listing="$(mktemp)"
+          cmdfile="$(mktemp)"
+          trap 'rm -f "$cmdfile" "$listing"' EXIT
+          remote_path="/"
+          export remote_path dry_run log listing cmdfile
           # Keep host-managed files that the Hugo build does not publish.
           # --delete only removes unmatched paths under remote_path, never rm -rf /.
-          # cd to / and mirror into . so SFTP lists the document root; mirroring
-          # onto / made the first dry-run treat the live site as empty.
+          # Log in with user/password: open without credentials can succeed as a
+          # restricted session and make the document root look empty.
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          def q(value: str) -> str:
+              return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+          dry = os.environ.get("dry_run", "")
+          remote = os.environ["remote_path"]
+          listing = os.environ["listing"]
+          excludes = (
+              "--exclude-glob google*.html --exclude BingSiteAuth.xml "
+              "--exclude-glob .well-known --exclude-glob .well-known/** "
+              "--exclude-glob defaultsite --exclude-glob defaultsite/** "
+              "--exclude-glob logs --exclude-glob logs/** "
+              "--exclude-glob log --exclude-glob log/** "
+              "--exclude-glob *.log --exclude error_log "
+              "--exclude-glob cgi-bin --exclude-glob cgi-bin/** "
+              "--exclude php.ini --exclude .user.ini --exclude .ftpquota"
+          )
+          script = "\n".join([
+              "set cmd:fail-exit yes",
+              "set sftp:auto-confirm yes",
+              "set xfer:make-backup no",
+              "set net:max-retries 3",
+              "set net:timeout 30",
+              f"open sftp://{os.environ['SFTP_HOST']}",
+              f"user {q(os.environ['SFTP_USERNAME'])} {q(os.environ['SFTP_PASSWORD'])}",
+              f"cd {remote}",
+              "pwd",
+              f"cls -1 . > {listing}",
+              f"mirror {dry} --reverse --delete --verbose --parallel=4 {excludes} dist/ .",
+              "quit",
+              "",
+          ])
+          Path(os.environ["cmdfile"]).write_text(script)
+          PY
           set -f
-          mirror_cmd="mirror ${dry_run} --reverse --delete --verbose --parallel=4 --exclude-glob google*.html --exclude BingSiteAuth.xml --exclude-glob .well-known --exclude-glob .well-known/** --exclude-glob defaultsite --exclude-glob defaultsite/** --exclude-glob logs --exclude-glob logs/** --exclude-glob log --exclude-glob log/** --exclude-glob *.log --exclude error_log --exclude-glob cgi-bin --exclude-glob cgi-bin/** --exclude php.ini --exclude .user.ini --exclude .ftpquota dist/ ."
-          lftp --norc <<EOF | tee "$log"
-          set cmd:fail-exit yes
-          set sftp:auto-confirm yes
-          set xfer:make-backup no
-          set net:max-retries 3
-          set net:timeout 30
-          open sftp://${SFTP_HOST}
-          cd ${remote_path}
-          cls -1 . > ${listing}
-          ${mirror_cmd}
-          quit
-          EOF
+          lftp --norc -f "$cmdfile" | tee "$log"
 
           if ! grep -Eq '(^|/)index\.html$' "$listing"; then
             echo "Remote listing of ${remote_path} does not include index.html; refusing to sync."
