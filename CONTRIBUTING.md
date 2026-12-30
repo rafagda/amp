@@ -34,7 +34,7 @@ La salida queda en `dist/`. Vista previa: `hugo server -D` → http://localhost:
 3. El merge requiere el check `build` y una review.
 4. Borra la rama head después del merge.
 
-Un push a `master` construye y despliega el sitio (`.github/workflows/deploy.yml`).
+Un push a `master` construye y despliega el sitio (`.github/workflows/build.yml`).
 
 ## Commits y títulos de PR
 

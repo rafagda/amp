@@ -35,6 +35,21 @@
     document.head.appendChild(s);
     gtag('js', new Date());
     gtag('config', '{{ .Site.Params.google.tagManager.globalTag }}');
+
+    if (window.ampGaOnReady) window.ampGaOnReady();
+  };
+
+  // Eventos GA4 solo si las etiquetas ya se cargaron tras aceptar cookies.
+  window.ampGaEvent = function(name, params) {
+    if (!window.__ampGtmLoaded || typeof gtag !== 'function') return;
+    gtag('event', name, params || {});
+  };
+
+  window.ampGaOnReady = function() {
+    var path = (location.pathname || '/').replace(/\/+$/, '') || '/';
+    if (path === '/gracias-contacto') {
+      window.ampGaEvent('generate_lead');
+    }
   };
 
   window.ampRevokeGoogleConsent = function() {

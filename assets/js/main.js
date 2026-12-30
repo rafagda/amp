@@ -4,6 +4,15 @@ document.addEventListener('DOMContentLoaded', function() {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
+  // Contactos: solo si el usuario aceptó cookies y gtag ya está cargado.
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest && e.target.closest('a[href]');
+    if (!link || typeof window.ampGaEvent !== 'function') return;
+    const href = link.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) window.ampGaEvent('click_phone');
+    else if (href.indexOf('mailto:') === 0) window.ampGaEvent('click_email');
+  });
+
   // ============================================
   // MOBILE MENU
   // ============================================

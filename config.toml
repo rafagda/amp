@@ -115,7 +115,6 @@ target = "assets/vendor/swiper"
     blogTitle = "¿Te ha resultado útil este artículo?"
     blogSubtitle = "Si necesitas ayuda profesional, estoy aquí para apoyarte"
     contactTitle = "¿Necesitas ayuda profesional?"
-    contactSubtitle = "No esperes más para dar el primer paso hacia tu bienestar"
 
 # Secciones Homepage
 [params.sections.services]
@@ -183,18 +182,11 @@ target = "assets/vendor/swiper"
 # SEO
 [params.seo]
     author = "Alaitz Martínez Latorre"
-    twitterCreator = "@am_psicologia"
     locale = "es_ES"
 
 [params.google.tagManager]
     gtmTag = "GTM-TXCJLVMX"
     globalTag = "G-W08QTS1G1Y"
-
-[[params.social]]
-	title = "twitter"
-	url = "https://twitter.com/am_psicologia"
-    footer = true
-    network = "twitter"
 
 [[params.social]]
 	title = "facebook"
