@@ -1,0 +1,9 @@
+{{- /* Cadena Inicio → ancestros → página actual. La usan el nav y el JSON-LD. */ -}}
+{{- $items := slice (dict "name" "Inicio" "url" .Site.BaseURL) -}}
+{{- range .Ancestors.Reverse -}}
+  {{- if not .IsHome -}}
+    {{- $items = $items | append (dict "name" .Title "url" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items = $items | append (dict "name" .Title "url" .Permalink) -}}
+{{- return $items -}}

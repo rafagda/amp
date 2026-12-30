@@ -37,7 +37,7 @@
 
                     <div class="p-6">
                         <time class="text-sm text-slate-500" datetime="{{ .Date.Format "2006-01-02" }}">
-                            {{ .Date.Day }} de {{ index (slice "enero" "febrero" "marzo" "abril" "mayo" "junio" "julio" "agosto" "septiembre" "octubre" "noviembre" "diciembre") (sub .Date.Month 1) }} de {{ .Date.Year }}
+                            {{ partial "date.html" .Date }}
                         </time>
 
                         <h3 class="text-xl font-display font-bold text-slate-800 mt-2 mb-3">

@@ -1,5 +1,9 @@
+{{- $desc := .Site.Params.description }}
+{{- if .Description }}{{ $desc = .Description }}
+{{- else if .Params.description }}{{ $desc = .Params.description }}
+{{- end }}
 <!-- SEO Meta Tags -->
-<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ .Site.Params.seo.author }}">
 {{- /* Páginas de taxonomía con menos de 2 entradas: noindex (contenido escaso).
        Las páginas noindex también se excluyen del sitemap (layouts/sitemap.xml). */}}
@@ -32,7 +36,7 @@
 <meta property="og:locale" content="{{ .Site.Params.seo.locale }}" />
 <meta property="og:type" content="{{ if $isPost }}article{{ else }}website{{ end }}" />
 <meta property="og:title" content="{{ partial "seo-title.html" (dict "page" . "social" true) }}" />
-<meta property="og:description" content="{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+<meta property="og:description" content="{{ $desc }}" />
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:site_name" content="{{ .Site.Title }}" />
 <meta property="og:image" content="{{ $ogImage }}" />
@@ -47,17 +51,11 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="{{ .Site.Params.seo.twitterCreator }}" />
-<meta name="twitter:creator" content="{{ .Site.Params.seo.twitterCreator }}" />
 <meta name="twitter:title" content="{{ partial "seo-title.html" (dict "page" . "social" true) }}" />
-<meta name="twitter:description" content="{{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
 <meta name="twitter:image" content="{{ $ogImage }}" />
 
-{{- $pageDesc := .Site.Params.description }}
-{{- if .Description }}{{ $pageDesc = .Description }}
-{{- else if .Params.description }}{{ $pageDesc = .Params.description }}
-{{- end }}
-{{- $articleDesc := $pageDesc }}
+{{- $articleDesc := $desc }}
 {{- if and $isPost (not .Description) (not .Params.description) }}{{ $articleDesc = .Summary | plainify }}{{ end }}
 {{- $sameAs := slice }}
 {{- range .Site.Params.social }}{{ if .footer }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
@@ -143,7 +141,7 @@
     "@id" (printf "%s#webpage" .Permalink)
     "url" .Permalink
     "name" $pageName
-    "description" $pageDesc
+    "description" $desc
     "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL))
     "about" (dict "@id" (printf "%s#organization" .Site.BaseURL))
     "author" (dict "@id" (printf "%s#person" .Site.BaseURL))
@@ -186,13 +184,10 @@
 
 <!-- BreadcrumbList Schema -->
 {{- if not .IsHome }}
-{{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Inicio" "item" .Site.BaseURL) }}
-{{- $pos := 2 }}
-{{- if and .Parent (not .Parent.IsHome) }}
-  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Parent.Title "item" .Parent.Permalink) }}
-  {{- $pos = 3 }}
+{{- $crumbs := slice }}
+{{- range $i, $item := partial "breadcrumb-items.html" . }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add $i 1) "name" $item.name "item" $item.url) }}
 {{- end }}
-{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) }}
 <script type="application/ld+json">
 {{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs | jsonify | safeJS }}
 </script>
