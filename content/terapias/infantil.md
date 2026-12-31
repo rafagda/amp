@@ -40,3 +40,5 @@ Ofrecemos tratamiento especializado para:
 Realizamos una **evaluación individualizada** para determinar el mejor abordaje en cada caso. Según las necesidades, el tratamiento puede centrarse en el niño/a, en orientación a los padres, o en un trabajo combinado.
 
 Las sesiones tienen una frecuencia entre semanal y cada tres semanas, adaptándose al ritmo y necesidades de cada familia.
+
+[El complejo de Caín: los celos del hermano mayor](/posts/complejo-cain/)

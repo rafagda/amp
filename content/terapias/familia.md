@@ -1,6 +1,7 @@
 +++
-title = "Familia"
-description = "Terapia familiar en Madrid. Mejora la comunicación, resuelve conflictos familiares y fortalece los vínculos. Psicóloga especialista en terapia familiar sistémica. Consulta gratuita."
+title = "Terapia familiar en Madrid"
+seoTitle = "Terapia familiar en Madrid Centro | AM Psicología"
+description = "Terapia familiar en Madrid Centro (Moncloa, Argüelles), con enfoque sistémico: mejorad la comunicación y cuidad la convivencia. Primera consulta gratuita."
 keywords = ["terapia familiar Madrid", "psicólogo familiar Madrid", "conflictos familiares", "mediación familiar", "terapia sistémica Madrid", "problemas familiares Madrid"]
 showHome = false
 weight = 4
@@ -27,6 +28,8 @@ La terapia familiar es especialmente útil cuando:
 - Se necesita mejorar la dinámica y convivencia familiar
 - Existen problemas en la relación entre padres e hijos
 
+También puede interesaros: [El complejo de Caín: los celos del hermano mayor](/posts/complejo-cain/)
+
 ## ¿Cómo trabajamos?
 
 Trabajamos desde el **modelo sistémico**, entendiendo que la familia es un sistema donde todos sus miembros están interconectados. Nuestro enfoque se basa en:
@@ -41,4 +44,4 @@ El tratamiento se apoya en las **fortalezas que la propia familia posee**, traba
 
 ## Formato de las sesiones
 
-Las sesiones familiares se realizan con la presencia de los miembros implicados según cada caso. La duración y frecuencia se acuerdan de forma personalizada.
+Las sesiones familiares se realizan con la presencia de los miembros implicados según cada caso. La duración y frecuencia se acuerdan de forma personalizada. El precio de la terapia y la mediación familiar es «A consultar»: cada familia es diferente, así que estaré encantada de escucharos y prepararos un presupuesto personalizado. Podéis escribirme o llamarme al 686 898 494. [Ver tarifas](/tarifas/)

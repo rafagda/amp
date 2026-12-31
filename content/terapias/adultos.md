@@ -1,6 +1,7 @@
 +++
-title = "Adultos"
-description = "Terapia psicológica para adultos en Madrid. Tratamiento de ansiedad, depresión, estrés, adicciones y problemas emocionales. Primera consulta gratuita. Psicóloga sanitaria con más de 15 años de experiencia."
+title = "Terapia psicológica para adultos en Madrid"
+seoTitle = "Terapia para adultos en Madrid Centro | AM Psicología"
+description = "Terapia psicológica para adultos en Madrid Centro (Moncloa, Argüelles) u online: ansiedad, depresión, estrés y cambios vitales. Primera consulta gratuita."
 keywords = ["terapia adultos Madrid", "psicólogo adultos Madrid", "terapia individual Madrid", "ansiedad adultos", "depresión tratamiento", "estrés laboral", "psicóloga adultos Madrid centro"]
 showHome = true
 weight = 1
@@ -21,6 +22,10 @@ Una pérdida familiar, problemas de pareja, dificultades laborales, ansiedad, de
 
 Pero no solo se trata de superar momentos difíciles. Cada vez más personas buscan **mejorar su bienestar personal** y desarrollar todo su potencial a través de la terapia psicológica.
 
+Si quieres saber más, puedes leer sobre [el tratamiento de la ansiedad](/areas-intervencion/ansiedad/), [el tratamiento de la depresión](/areas-intervencion/depresion/), [qué es la distimia y cómo se trata](/posts/distimia/) o [cómo gestionar tus emociones](/posts/control-emociones/).
+
+[Asertividad: qué es y cómo comunicarte con respeto](/posts/asertividad/)
+
 ## ¿Cómo trabajamos?
 
 Conocernos a nosotros mismos es fundamental. Te acompañamos en un proceso de **autoconocimiento y cambio** en el que tomarás conciencia de cómo piensas, sientes y actúas, identificando aquello que deseas mantener y lo que necesitas transformar.
@@ -29,6 +34,6 @@ Trabajamos las problemáticas y trastornos psicológicos más importantes de la 
 
 ## Formato de las sesiones
 
-La **evaluación y el tratamiento** se acuerdan de forma personalizada según tus necesidades. Las sesiones suelen ser **semanales o quincenales** y tienen una duración de 50 minutos.
+La evaluación y el tratamiento se acuerdan de forma personalizada según tus necesidades. Las sesiones suelen ser semanales o quincenales y tienen una duración de 50-60 minutos.
 
 Ponerse en manos de un profesional de la salud mental es el primer paso para mejorar tu calidad de vida y bienestar emocional.

@@ -100,7 +100,7 @@ target = "assets/vendor/swiper"
     ctaFinal = "No esperes más para dar el primer paso hacia tu bienestar. Estoy aquí para acompañarte en tu proceso de cambio."
     aboutIntro = "Soy psicóloga sanitaria colegiada con más de 15 años de experiencia ayudando a personas, parejas y familias a superar sus dificultades emocionales y mejorar su bienestar."
     aboutEnhanced = "Mi enfoque terapéutico es integrador, combinando diferentes técnicas según las necesidades específicas de cada paciente. Creo firmemente en la importancia de crear un espacio seguro y de confianza donde puedas expresarte libremente."
-    aboutWork = "Trabajo con adultos, adolescentes y niños, abordando una amplia variedad de problemáticas como ansiedad, depresión, problemas de pareja, dificultades familiares, adicciones y trastornos de la personalidad."
+    aboutWork = "Trabajo con adultos, adolescentes y niños, abordando una amplia variedad de problemáticas como ansiedad, depresión, problemas de pareja, dificultades familiares, adicciones y trastornos de la personalidad. Te atiendo en mi consulta de Calle Hilarión Eslava, en Madrid Centro, Moncloa, Argüelles, y también online."
 
 # Preguntas CTA por Sección
 [params.ctaQuestions]
@@ -134,7 +134,7 @@ target = "assets/vendor/swiper"
 # Páginas
 [params.pages.contact]
     title = "Contacta Conmigo"
-    subtitle = "Estoy aquí para ayudarte. Solicita tu primera consulta gratuita"
+    subtitle = "Estoy aquí para ayudarte. Solicita tu primera consulta gratuita. La consulta está en Calle Hilarión Eslava, 27bis, en Madrid Centro, Moncloa, Argüelles. También puedes hacer terapia online."
     formTitle = "Envíame un mensaje"
     formSubtitle = "Rellena el formulario y me pondré en contacto contigo lo antes posible"
     phoneTitle = "Teléfono"
