@@ -40,18 +40,12 @@ target = "assets"
 source = "static"
 target = "static"
 
-# Swiper self-hosted desde node_modules (servido vía Hugo Pipes con fingerprint)
-[[module.mounts]]
-source = "node_modules/swiper"
-target = "assets/vendor/swiper"
-
 [params]
     seoTitleSuffix = "Psicóloga Especialista en Madrid"
     name = "Alaitz Martínez Latorre"
     description = "AM Psicología Madrid, gabinete de psicología clínica para niños y adultos. Psicólogo infantil, terapia de pareja, tratamiento de depresión, ansiedad, adicciones..."
     email = "contacto@ampsicologiamadrid.com"
     phone = "686 898 494"
-    cellphone = "686 898 494"
     collegiateNumber = "M-29373"
     address = """Calle Hilarión Eslava, 27bis, piso 1º, puerta 4
     28015 Madrid (Madrid)"""

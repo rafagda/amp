@@ -1,0 +1,33 @@
+{{- $page := .page -}}
+{{- $center := .center | default false -}}
+{{- $wrap := .wrap | default false -}}
+{{- $callClass := "px-8 py-3.5 text-white font-semibold rounded-full cta-enhanced bg-accent-500 hover:bg-accent-600 btn-depth shadow-depth-md" -}}
+{{- if .callCenter }}{{ $callClass = "px-8 py-3.5 text-white font-semibold rounded-full cta-enhanced bg-accent-500 hover:bg-accent-600 btn-depth text-center shadow-depth-md" }}{{ end -}}
+<div class="mt-12 p-8 bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl text-white{{ if $center }} text-center{{ end }} shadow-depth-lg ambient-light">
+    <h3 class="text-2xl font-display font-bold mb-4">{{ .title }}</h3>
+    <p class="text-slate-200 mb-6">
+        {{ .subtitle }}
+    </p>
+    <div class="flex flex-col sm:flex-row{{ if $wrap }} flex-wrap{{ end }} gap-4{{ if $center }} justify-center{{ end }}">
+        <a href="{{ $page.Site.BaseURL }}contacto/" class="px-8 py-3.5 text-white font-semibold rounded-full cta-enhanced bg-primary-500 hover:bg-primary-600 btn-depth inline-flex items-center justify-center shadow-depth-lg">
+            {{ $page.Site.Params.cta.primary }}
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+        </a>
+        {{ if eq (.second | default "call") "viewMore" }}
+        <a href="{{ $page.Site.BaseURL }}posts/" class="px-8 py-3.5 text-white font-semibold rounded-full cta-enhanced bg-accent-500 hover:bg-accent-600 btn-depth text-center shadow-depth-md">
+            {{ $page.Site.Params.cta.viewMore }}
+        </a>
+        {{ else }}
+        <a href="tel:+34{{ replace $page.Site.Params.phone " " "" }}" class="{{ $callClass }}">
+            {{ .call }}
+        </a>
+        {{ end }}
+        {{ if .tarifas }}
+        <a href="{{ $page.Site.BaseURL }}tarifas/" class="px-8 py-3.5 text-white font-semibold rounded-full border-2 border-white/80 hover:bg-white/10 btn-depth inline-flex items-center justify-center">
+            Ver tarifas
+        </a>
+        {{ end }}
+    </div>
+</div>

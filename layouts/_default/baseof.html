@@ -19,24 +19,16 @@
     <link rel="preload" href="{{ "/fonts/dm-sans-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 
     {{ if .IsHome }}
-    <!-- Swiper CSS (self-hosted, solo homepage) -->
-    {{ $swiperCSS := resources.Get "vendor/swiper/swiper-bundle.min.css" }}
-    {{ if $swiperCSS }}
-        {{ if hugo.IsProduction }}{{ $swiperCSS = $swiperCSS | fingerprint }}{{ end }}
-        <link rel="stylesheet" href="{{ $swiperCSS.RelPermalink }}">
-    {{ end }}
-
     <!-- Preload primera imagen del carrusel (LCP). imagesrcset/imagesizes deben coincidir
          con el srcset de la <img> en home.html para que el preload no se descargue en vano -->
-    {{ with resources.Get "images/alaitz.jpg" }}
-        {{ $sm := .Resize "640x webp q85" }}
-        {{ $md := .Resize "1280x webp q85" }}
-        {{ $lg := .Resize "1920x webp q85" }}
+    {{ $hero := partial "require-image.html" (dict "path" "images/alaitz.jpg" "page" .) }}
+        {{ $sm := $hero.Resize "640x webp q85" }}
+        {{ $md := $hero.Resize "1280x webp q85" }}
+        {{ $lg := $hero.Resize "1920x webp q85" }}
         <link rel="preload" as="image" type="image/webp"
               href="{{ $lg.RelPermalink }}"
               imagesrcset="{{ $sm.RelPermalink }} 640w, {{ $md.RelPermalink }} 1280w, {{ $lg.RelPermalink }} 1920w"
               imagesizes="100vw">
-    {{ end }}
     {{ end }}
 
     <!-- Tailwind CSS via Hugo Pipes -->
@@ -74,15 +66,6 @@
 
     <!-- Banner de consentimiento de cookies -->
     {{ partial "cookie-consent.html" . }}
-
-    {{ if .IsHome }}
-    <!-- Swiper JS (self-hosted, solo homepage) -->
-    {{ $swiperJS := resources.Get "vendor/swiper/swiper-bundle.min.js" }}
-    {{ if $swiperJS }}
-        {{ if hugo.IsProduction }}{{ $swiperJS = $swiperJS | fingerprint }}{{ end }}
-        <script defer src="{{ $swiperJS.RelPermalink }}"></script>
-    {{ end }}
-    {{ end }}
 
     <!-- Custom JavaScript - deferred loading -->
     {{ $js := resources.Get "js/main.js" }}

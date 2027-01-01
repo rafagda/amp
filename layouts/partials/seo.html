@@ -9,8 +9,6 @@
        Las páginas noindex también se excluyen del sitemap (layouts/sitemap.xml). */}}
 {{- $noindex := partial "page-noindex.html" . }}
 <meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
-<meta name="geo.region" content="ES-M">
-<meta name="geo.placename" content="Madrid">
 
 <!-- Canonical URL -->
 <link rel="canonical" href="{{ .Permalink }}" />
@@ -23,8 +21,9 @@
 {{- $ogHeight := 630 }}
 {{- with .Params.thumbnail }}
   {{- with .alt }}{{ $ogAlt = . }}{{ end }}
-  {{- with resources.Get .image }}
-    {{- $processed := .Resize "1200x jpg q85" }}
+  {{- if .image }}
+    {{- $img := partial "require-image.html" (dict "path" .image "page" $) }}
+    {{- $processed := $img.Resize "1200x jpg q85" }}
     {{- $ogImage = $processed.Permalink }}
     {{- $ogWidth = $processed.Width }}
     {{- $ogHeight = $processed.Height }}
@@ -51,18 +50,13 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{{ partial "seo-title.html" (dict "page" . "social" true) }}" />
-<meta name="twitter:description" content="{{ $desc }}" />
-<meta name="twitter:image" content="{{ $ogImage }}" />
 
 {{- $articleDesc := $desc }}
 {{- if and $isPost (not .Description) (not .Params.description) }}{{ $articleDesc = .Summary | plainify }}{{ end }}
 {{- $sameAs := slice }}
 {{- range .Site.Params.social }}{{ if .footer }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
-{{- $personImage := "" }}
-{{- with resources.Get "images/sobre-mi.png" }}
-  {{- $personImage = (.Resize "600x webp q85").Permalink }}
-{{- end }}
+{{- $personImg := partial "require-image.html" (dict "path" "images/sobre-mi.png" "page" .) }}
+{{- $personImage := ($personImg.Resize "600x webp q85").Permalink }}
 {{- $address := dict
   "@type" "PostalAddress"
   "streetAddress" "Calle Hilarión Eslava, 27bis, piso 1º, puerta 4"

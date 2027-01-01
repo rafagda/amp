@@ -1,0 +1,7 @@
+{{- $path := .path -}}
+{{- $page := .page -}}
+{{- $image := resources.Get $path -}}
+{{- if not $image -}}
+  {{- errorf "Missing image %q on page %s" $path $page.RelPermalink -}}
+{{- end -}}
+{{- return $image -}}

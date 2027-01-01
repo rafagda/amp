@@ -190,26 +190,45 @@ document.addEventListener('DOMContentLoaded', function() {
   // ============================================
   // HERO CAROUSEL (if exists)
   // ============================================
-  const heroSwiper = document.querySelector('.hero-swiper');
+  const heroCarousel = document.querySelector('[data-hero-carousel]');
 
-  if (heroSwiper && typeof Swiper !== 'undefined') {
-    const swiper = new Swiper('.hero-swiper', {
-      loop: true,
-      autoplay: reduceMotion ? false : {
-        delay: 6000,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      },
-      speed: reduceMotion ? 0 : 1800,
-      effect: 'fade',
-      fadeEffect: {
-        crossFade: true
-      },
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
+  if (heroCarousel) {
+    const slides = Array.from(heroCarousel.querySelectorAll('.hero-carousel-slide'));
+    const bullets = Array.from(heroCarousel.querySelectorAll('.hero-carousel-bullet'));
+    let index = 0;
+    let timer = null;
+
+    const show = (next) => {
+      slides[index].classList.remove('is-active');
+      if (bullets[index]) bullets[index].classList.remove('is-active');
+      index = (next + slides.length) % slides.length;
+      slides[index].classList.add('is-active');
+      if (bullets[index]) bullets[index].classList.add('is-active');
+    };
+
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    const start = () => {
+      if (reduceMotion || slides.length < 2) return;
+      stop();
+      timer = setInterval(() => show(index + 1), 6000);
+    };
+
+    bullets.forEach((bullet, i) => {
+      bullet.addEventListener('click', () => {
+        show(i);
+        start();
+      });
     });
+
+    heroCarousel.addEventListener('mouseenter', stop);
+    heroCarousel.addEventListener('mouseleave', start);
+    start();
   }
 
   // ============================================

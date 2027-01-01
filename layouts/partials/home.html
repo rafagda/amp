@@ -2,31 +2,32 @@
 <section class="relative overflow-hidden" style="min-height: 550px; top: 80px; margin-bottom: 5rem;">
     <!-- Carousel Background -->
     <div class="absolute inset-0 z-0">
-        <div class="swiper hero-swiper h-full">
-            <div class="swiper-wrapper">
-                {{ $slides := slice
-                    (dict "src" "images/alaitz.jpg" "alt" "Alaitz Martínez Latorre - Psicóloga")
-                    (dict "src" "images/towers.jpg" "alt" "AM Psicología Madrid")
-                    (dict "src" "images/desk.jpg" "alt" "Espacio de trabajo") }}
-                {{ range $i, $slide := $slides }}
-                <div class="swiper-slide">
-                    {{ with resources.Get $slide.src }}
-                        {{ $sm := .Resize "640x webp q85" }}
-                        {{ $md := .Resize "1280x webp q85" }}
-                        {{ $lg := .Resize "1920x webp q85" }}
-                        <img src="{{ $lg.RelPermalink }}"
-                             srcset="{{ $sm.RelPermalink }} 640w, {{ $md.RelPermalink }} 1280w, {{ $lg.RelPermalink }} 1920w"
-                             sizes="100vw"
-                             width="{{ $lg.Width }}" height="{{ $lg.Height }}"
-                             alt="{{ $slide.alt }}"
-                             {{ if eq $i 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
-                    {{ end }}
-                </div>
-                {{ end }}
+        <div class="hero-carousel h-full" data-hero-carousel>
+            {{ $slides := slice
+                (dict "src" "images/alaitz.jpg" "alt" "Alaitz Martínez Latorre - Psicóloga")
+                (dict "src" "images/towers.jpg" "alt" "AM Psicología Madrid")
+                (dict "src" "images/desk.jpg" "alt" "Espacio de trabajo") }}
+            {{ range $i, $slide := $slides }}
+            <div class="hero-carousel-slide{{ if eq $i 0 }} is-active{{ end }}">
+                {{ $img := partial "require-image.html" (dict "path" $slide.src "page" $) }}
+                    {{ $sm := $img.Resize "640x webp q85" }}
+                    {{ $md := $img.Resize "1280x webp q85" }}
+                    {{ $lg := $img.Resize "1920x webp q85" }}
+                    <img src="{{ $lg.RelPermalink }}"
+                         srcset="{{ $sm.RelPermalink }} 640w, {{ $md.RelPermalink }} 1280w, {{ $lg.RelPermalink }} 1920w"
+                         sizes="100vw"
+                         width="{{ $lg.Width }}" height="{{ $lg.Height }}"
+                         alt="{{ $slide.alt }}"
+                         {{ if eq $i 0 }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
             </div>
+            {{ end }}
 
             <!-- Pagination -->
-            <div class="swiper-pagination"></div>
+            <div class="hero-carousel-pagination">
+                {{ range $i, $slide := $slides }}
+                <button type="button" class="hero-carousel-bullet{{ if eq $i 0 }} is-active{{ end }}" aria-label="Mostrar imagen {{ add $i 1 }}"></button>
+                {{ end }}
+            </div>
         </div>
 
         <!-- Overlay gradient -->
@@ -117,12 +118,9 @@
             {{ $service := . }}
             <div class="bg-white border border-slate-200 hover:border-accent-300 rounded-2xl overflow-hidden card-elevated shadow-depth-md border-glow" data-animate>
                 <div class="h-48 overflow-hidden image-hover-zoom">
-                    {{ with resources.Get $service.image }}
-                        {{ $optimized := .Fill "800x400 webp q85" }}
+                    {{ $image := partial "require-image.html" (dict "path" $service.image "page" $) }}
+                        {{ $optimized := $image.Fill "800x400 webp q85" }}
                         <img src="{{ $optimized.RelPermalink }}" alt="{{ $service.alt }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
-                    {{ else }}
-                        <img src="{{ $.Site.BaseURL }}{{ $service.image }}" alt="{{ $service.alt }}" class="w-full h-full object-cover" loading="lazy">
-                    {{ end }}
                 </div>
                 <div class="p-6">
                     <h3 class="text-xl font-display font-bold text-slate-800 mb-3">
@@ -158,13 +156,9 @@
     <div class="container mx-auto px-4 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div data-animate class="flex items-center perspective-card">
-                {{ $sobremi := resources.Get "images/sobre-mi.jpg" }}
-                {{ if $sobremi }}
+                {{ $sobremi := partial "require-image.html" (dict "path" "images/sobre-mi.jpg" "page" .) }}
                     {{ $optimized := $sobremi.Resize "800x webp q85" }}
                     <img src="{{ $optimized.RelPermalink }}" alt="Alaitz Martínez Latorre" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="rounded-2xl shadow-depth-xl w-full object-cover" style="max-height: 500px;" loading="lazy">
-                {{ else }}
-                    <img src="{{ .Site.BaseURL }}images/sobre-mi.jpg" alt="Alaitz Martínez Latorre" class="rounded-2xl shadow-depth-xl w-full object-cover" style="max-height: 500px;" loading="lazy">
-                {{ end }}
             </div>
             <div data-animate>
                 <span class="inline-block px-4 py-1.5 bg-primary-100 text-primary-800 font-semibold uppercase tracking-wide text-xs rounded-full">{{ .Site.Params.sections.about.tagline }}</span>
@@ -195,30 +189,7 @@
     </div>
 </section>
 
-<!-- CTA Section -->
-<section class="py-12 bg-gradient-to-br from-primary-600 to-primary-800 text-white ambient-light">
-    <div class="container mx-auto px-4 lg:px-8 text-center">
-        <div class="max-w-3xl mx-auto" data-animate>
-            <h2 class="text-3xl md:text-4xl font-display font-bold mb-4 text-shadow-strong">
-                {{ .Site.Params.ctaQuestions.contactTitle }}
-            </h2>
-            <p class="text-lg text-slate-200 mb-6 leading-relaxed">
-                {{ .Site.Params.taglines.ctaFinal }}
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="{{ .Site.BaseURL }}contacto/" class="px-8 py-3.5 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-full cta-enhanced btn-depth inline-flex items-center shadow-depth-xl">
-                    {{ .Site.Params.cta.primary }}
-                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </a>
-                <a href="tel:+34{{ replace .Site.Params.phone " " "" }}" class="px-8 py-3.5 bg-accent-500 hover:bg-accent-600 text-white font-semibold rounded-full cta-enhanced btn-depth shadow-depth-lg">
-                    {{ .Site.Params.cta.call }}: {{ .Site.Params.phone }}
-                </a>
-            </div>
-        </div>
-    </div>
-</section>
+{{ partial "cta-banner.html" (dict "page" . "kind" "home") }}
 
 {{ if .Site.Params.showBlog }}
 <!-- Blog Section -->
@@ -236,44 +207,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {{ range first 3 (where .Site.RegularPages "Type" "posts") }}
-            <article class="bg-white border border-slate-200 hover:border-accent-300 rounded-2xl overflow-hidden card-elevated card-shine shadow-depth-md border-glow" data-animate>
-                {{ if .Params.thumbnail.image }}
-                <div class="h-48 overflow-hidden image-hover-zoom">
-                    {{ $image := resources.Get .Params.thumbnail.image }}
-                    {{ if $image }}
-                        {{ $optimized := $image.Fill "800x400 webp q85" }}
-                        <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
-                    {{ else }}
-                        <img src="{{ $.Site.BaseURL }}{{ .Params.thumbnail.image }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full h-full object-cover" loading="lazy">
-                    {{ end }}
-                </div>
-                {{ end }}
-                <div class="p-6">
-                    <time class="text-sm text-slate-500" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
-                    <h3 class="text-xl font-display font-bold text-slate-800 mt-2 mb-3">
-                        <a href="{{ .Permalink }}" class="hover:text-accent-500 transition-colors">{{ .Title }}</a>
-                    </h3>
-                    <p class="text-slate-600 mb-4 leading-relaxed line-clamp-3">
-                        {{ if .Description }}{{ .Description }}{{ else if .Params.description }}{{ .Params.description }}{{ else }}{{ .Summary }}{{ end }}
-                    </p>
-                    <!-- Tags -->
-                    {{ if .Params.tags }}
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        {{ range first 3 .Params.tags }}
-                        <span class="text-xs px-2 py-1 bg-accent-100 text-accent-700 rounded-full">
-                            {{ . }}
-                        </span>
-                        {{ end }}
-                    </div>
-                    {{ end }}
-                    <a href="{{ .Permalink }}" class="inline-flex items-center text-accent-500 hover:text-accent-600 font-semibold">
-                        {{ $.Site.Params.cta.readMore }}
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-            </article>
+            {{ partial "post-card.html" (dict "page" . "variant" "home") }}
             {{ end }}
         </div>
 

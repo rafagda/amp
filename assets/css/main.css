@@ -70,24 +70,43 @@
     }
 
     /* Hero carousel */
-    .hero-swiper {
-        @apply w-full h-full;
+    .hero-carousel {
+        @apply relative w-full h-full;
     }
 
-    .hero-swiper .swiper-slide {
-        @apply relative overflow-hidden;
+    .hero-carousel-slide {
+        @apply absolute inset-0 overflow-hidden;
+        opacity: 0;
+        transition: opacity 1.8s ease;
+        z-index: 0;
     }
 
-    .hero-swiper .swiper-slide img {
+    .hero-carousel-slide.is-active {
+        opacity: 1;
+        z-index: 1;
+    }
+
+    .hero-carousel-slide img {
         @apply absolute inset-0 w-full h-full object-cover;
         object-position: 30% top;
     }
 
     /* En desktop, centrar las imágenes */
     @media (min-width: 768px) {
-        .hero-swiper .swiper-slide img {
+        .hero-carousel-slide img {
             object-position: center top;
         }
+    }
+
+    .hero-carousel-pagination {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 10px;
+        z-index: 2;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
     }
 
     /* Hero overlay */
@@ -104,6 +123,12 @@
     /* Hero content */
     .hero-content {
         @apply relative z-[2];
+        pointer-events: none;
+    }
+
+    .hero-content a,
+    .hero-content button {
+        pointer-events: auto;
     }
 
     .hero-content h1,
@@ -171,17 +196,20 @@
     animation: float 6s ease-in-out infinite;
 }
 
-/* Swiper customization */
-.swiper-pagination-bullet {
+.hero-carousel-bullet {
     @apply w-2.5 h-2.5 bg-slate-300 opacity-60 transition-all;
+    border: 0;
+    padding: 0;
+    border-radius: 9999px;
+    cursor: pointer;
 }
 
-.swiper-pagination-bullet-active {
+.hero-carousel-bullet.is-active {
     @apply bg-slate-600 opacity-100 w-7 rounded-md;
 }
 
 /* Ken Burns effect - continuous smooth zoom on all slides */
-.swiper-slide img {
+.hero-carousel-slide img {
     animation: kenBurns 12s ease-in-out infinite;
     transform: scale(1.02);
 }
@@ -469,12 +497,16 @@
     }
 
     .animate-float,
-    .swiper-slide img,
+    .hero-carousel-slide img,
     .ambient-light::before {
         animation: none;
     }
 
-    .swiper-slide img {
+    .hero-carousel-slide {
+        transition: none;
+    }
+
+    .hero-carousel-slide img {
         transform: none;
     }
 
