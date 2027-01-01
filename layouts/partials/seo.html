@@ -9,8 +9,6 @@
        Las páginas noindex también se excluyen del sitemap (layouts/sitemap.xml). */}}
 {{- $noindex := partial "page-noindex.html" . }}
 <meta name="robots" content="{{ if $noindex }}noindex, follow{{ else }}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{{ end }}">
-<meta name="geo.region" content="ES-M">
-<meta name="geo.placename" content="Madrid">
 
 <!-- Canonical URL -->
 <link rel="canonical" href="{{ .Permalink }}" />
@@ -52,9 +50,6 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="{{ partial "seo-title.html" (dict "page" . "social" true) }}" />
-<meta name="twitter:description" content="{{ $desc }}" />
-<meta name="twitter:image" content="{{ $ogImage }}" />
 
 {{- $articleDesc := $desc }}
 {{- if and $isPost (not .Description) (not .Params.description) }}{{ $articleDesc = .Summary | plainify }}{{ end }}
