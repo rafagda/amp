@@ -40,11 +40,6 @@ target = "assets"
 source = "static"
 target = "static"
 
-# Swiper self-hosted desde node_modules (servido vía Hugo Pipes con fingerprint)
-[[module.mounts]]
-source = "node_modules/swiper"
-target = "assets/vendor/swiper"
-
 [params]
     seoTitleSuffix = "Psicóloga Especialista en Madrid"
     name = "Alaitz Martínez Latorre"

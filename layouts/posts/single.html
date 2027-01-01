@@ -163,24 +163,7 @@
                 </div>
             </div>
 
-            <!-- CTA Section -->
-            <div class="mt-12 p-8 bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl text-white text-center shadow-depth-lg ambient-light">
-                <h3 class="text-2xl font-display font-bold mb-4">{{ .Site.Params.ctaQuestions.blogTitle }}</h3>
-                <p class="text-slate-200 mb-6">
-                    {{ .Site.Params.ctaQuestions.blogSubtitle }}
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="{{ .Site.BaseURL }}contacto/" class="px-8 py-3.5 text-white font-semibold rounded-full cta-enhanced bg-primary-500 hover:bg-primary-600 btn-depth inline-flex items-center justify-center shadow-depth-lg">
-                        {{ .Site.Params.cta.primary }}
-                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
-                    </a>
-                    <a href="{{ .Site.BaseURL }}posts/" class="px-8 py-3.5 text-white font-semibold rounded-full cta-enhanced bg-accent-500 hover:bg-accent-600 btn-depth text-center shadow-depth-md">
-                        {{ .Site.Params.cta.viewMore }}
-                    </a>
-                </div>
-            </div>
+            {{ partial "cta-card.html" (dict "page" . "title" .Site.Params.ctaQuestions.blogTitle "subtitle" .Site.Params.ctaQuestions.blogSubtitle "center" true "second" "viewMore") }}
         </div>
     </div>
 </article>
@@ -196,43 +179,7 @@
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {{ range $related }}
-                <article class="bg-white border border-slate-200 hover:border-accent-300 rounded-2xl overflow-hidden card-elevated card-shine shadow-depth-md border-glow">
-                    {{ $alt := .Params.thumbnail.alt | default .Title }}
-                    {{ if .Params.thumbnail.image }}
-                    {{ $image := partial "require-image.html" (dict "path" .Params.thumbnail.image "page" .) }}
-                    {{ $optimized := $image.Resize "600x webp q85" }}
-                    <div class="h-48 overflow-hidden image-hover-zoom">
-                        <img src="{{ $optimized.RelPermalink }}" alt="{{ $alt }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    {{ end }}
-                    <div class="p-6">
-                        <time class="text-sm text-slate-500" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>
-                        <h3 class="text-xl font-display font-bold text-slate-800 mt-2 mb-3">
-                            <a href="{{ .Permalink }}" class="hover:text-accent-500 transition-colors">{{ .Title }}</a>
-                        </h3>
-                        {{ if .Description }}
-                        <p class="text-slate-600 mb-4 leading-relaxed line-clamp-3">{{ .Description }}</p>
-                        {{ else if .Params.description }}
-                        <p class="text-slate-600 mb-4 leading-relaxed line-clamp-3">{{ .Params.description }}</p>
-                        {{ end }}
-                        <!-- Tags -->
-                        {{ if .Params.tags }}
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            {{ range first 3 .Params.tags }}
-                            <span class="text-xs px-2 py-1 bg-accent-100 text-accent-700 rounded-full">
-                                {{ . }}
-                            </span>
-                            {{ end }}
-                        </div>
-                        {{ end }}
-                        <a href="{{ .Permalink }}" class="inline-flex items-center text-accent-500 hover:text-accent-600 font-semibold text-sm">
-                            {{ $.Site.Params.cta.readMore }}
-                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </a>
-                    </div>
-                </article>
+                {{ partial "post-card.html" (dict "page" . "variant" "related") }}
                 {{ end }}
             </div>
         </div>
