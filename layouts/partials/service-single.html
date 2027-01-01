@@ -42,13 +42,9 @@
             <article class="lg:col-span-2">
                 {{ if .Params.thumbnail.image }}
                 <div class="mb-6 rounded-2xl overflow-hidden shadow-xl" style="height: 400px;">
-                    {{ $image := resources.Get .Params.thumbnail.image }}
-                    {{ if $image }}
+                    {{ $image := partial "require-image.html" (dict "path" .Params.thumbnail.image "page" .) }}
                         {{ $optimized := $image.Resize "x400 webp q85" }}
                         <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover object-center">
-                    {{ else }}
-                        <img src="{{ .Params.thumbnail.image }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full h-full object-cover object-center">
-                    {{ end }}
                 </div>
                 {{ end }}
 

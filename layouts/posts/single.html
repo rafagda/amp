@@ -45,13 +45,9 @@
             <!-- Featured Image -->
             {{ if .Params.thumbnail.image }}
             <div class="mb-12 rounded-2xl overflow-hidden shadow-xl">
-                {{ $image := resources.Get .Params.thumbnail.image }}
-                {{ if $image }}
+                {{ $image := partial "require-image.html" (dict "path" .Params.thumbnail.image "page" .) }}
                     {{ $optimized := $image.Resize "1600x webp q85" }}
                     <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.thumbnail.alt | default .Title }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-auto">
-                {{ else }}
-                    <img src="{{ .Params.thumbnail.image }}" alt="{{ .Params.thumbnail.alt | default .Title }}" class="w-full">
-                {{ end }}
             </div>
             {{ end }}
 
@@ -202,8 +198,9 @@
                 {{ range $related }}
                 <article class="bg-white border border-slate-200 hover:border-accent-300 rounded-2xl overflow-hidden card-elevated card-shine shadow-depth-md border-glow">
                     {{ $alt := .Params.thumbnail.alt | default .Title }}
-                    {{ with resources.Get (.Params.thumbnail.image | default "") }}
-                    {{ $optimized := .Resize "600x webp q85" }}
+                    {{ if .Params.thumbnail.image }}
+                    {{ $image := partial "require-image.html" (dict "path" .Params.thumbnail.image "page" .) }}
+                    {{ $optimized := $image.Resize "600x webp q85" }}
                     <div class="h-48 overflow-hidden image-hover-zoom">
                         <img src="{{ $optimized.RelPermalink }}" alt="{{ $alt }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="w-full h-full object-cover" loading="lazy">
                     </div>

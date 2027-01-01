@@ -24,13 +24,9 @@
             <aside class="lg:col-span-1">
                 <div class="sticky top-24">
                     {{ if .Params.image }}
-                        {{ $image := resources.Get .Params.image }}
-                        {{ if $image }}
+                        {{ $image := partial "require-image.html" (dict "path" .Params.image "page" .) }}
                             {{ $optimized := $image.Resize "600x webp q85" }}
                             <img src="{{ $optimized.RelPermalink }}" alt="{{ .Params.alt | default .Title }}" width="{{ $optimized.Width }}" height="{{ $optimized.Height }}" class="rounded-2xl shadow-xl mb-6 w-full h-auto">
-                        {{ else }}
-                            <img src="{{ .Params.image }}" alt="{{ .Params.alt | default .Title }}" class="rounded-2xl shadow-xl mb-6">
-                        {{ end }}
                     {{ end }}
 
                     <!-- Quick Info Card -->
